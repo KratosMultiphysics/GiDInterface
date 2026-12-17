@@ -111,6 +111,10 @@ proc Kratos::Event_InitProblemtype { dir } {
     # Start the spd as new project. Mandatory even if we are opening an old case, because this loads the default spd for the future transform
     spdAux::StartAsNewProject
 
+    # Actions for automation clients (choose the application and the dimension), after the
+    # applications are read by StartAsNewProject
+    Kratos::RegisterProblemtypeActions
+
     # Open the App selection window. It's delayed to wait if GiD calls the Event_LoadModelSPD (open a case instead of new)
     set activeapp_dom [spdAux::SetActiveAppFromDOM]
     if { $activeapp_dom == "" } {
@@ -118,6 +122,49 @@ proc Kratos::Event_InitProblemtype { dir } {
         after 500 [list spdAux::CreateInitialApplicationsWindow]
     }
 
+}
+
+# Actions for automation clients (e.g. gid-mcp): the choice of the application and of the
+# dimension, as the Application market and the dimension windows do, builds the data tree.
+proc Kratos::RegisterProblemtypeActions { } {
+    # GiD versions without the registry of problemtype actions
+    if { [info procs ::GiD_RegisterProblemtypeAction] eq "" } {
+        return
+    }
+    # the applications, not the launchers (they open a window to choose among their display_apps)
+    set apps [list]
+    foreach app [apps::getAppsList 0] {
+        set appid [$app getName]
+        if { [dict exists [$app getProperty requirements] display_apps] || ![apps::isProductionAvailable $appid] } {
+            continue
+        }
+        lappend apps $appid
+    }
+    GiD_RegisterProblemtypeAction SelectApplication Kratos::SelectApplication \
+        "Choose the Kratos application and the dimension of the model, as the Application market window does; it builds the data tree of the application. Only for a model without application (a new one)." \
+        [list [dict create name application description "the application" values $apps] \
+              [dict create name dimension description "the dimension of the model (the application may allow only some of them)" values {2D 2Da 3D}]]
+}
+
+proc Kratos::SelectApplication { application dimension } {
+    if { [apps::getActiveApp] ne "" } {
+        error "the model already has the application [apps::getActiveAppId], it can not be changed"
+    }
+    set app [apps::getAppById $application]
+    if { $app eq "" } {
+        error "unknown application '$application'"
+    }
+    set dimensions [$app getProperty dimensions]
+    if { $dimensions eq "" } {
+        set dimensions [list 2D 3D]
+    }
+    if { $dimension ni $dimensions } {
+        error "the application $application allows the dimensions: [join $dimensions {, }]"
+    }
+    catch { spdAux::DestroyInitWindow }
+    spdAux::SetSpatialDimmension $dimension
+    apps::setActiveApp $application
+    return [apps::getActiveAppId]
 }
 
 proc Kratos::InitGlobalVariables {dir} {
