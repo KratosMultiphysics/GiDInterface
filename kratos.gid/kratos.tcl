@@ -420,8 +420,15 @@ proc Kratos::TransformProblemtype {old_dom old_filespd} {
     # Check if current problemtype allows transforms
     if {[GiDVersionCmp 14.1.1d] < 0} { W "The minimum GiD version for a transform is '14.1.1d'\n Click Ok to try it anyway (You may lose data)" }
 
-    # set ::Kratos_AskToTransform to 0 to not not ask if transform and old model, and automatically act like ok was pressed (e.g. to automatize in batch)
-    if { ![info exists ::Kratos_AskToTransform] || $::Kratos_AskToTransform } {
+    set ask_to_tranform 1
+    if { [GiD_Set AutomaticAnswers] } {
+        set ask_to_tranform 0
+    } elseif { [info exists ::Kratos_AskToTransform] && !$::Kratos_AskToTransform } {
+        # old way set ::Kratos_AskToTransform to 0 to not not ask if transform and old model, 
+        # and automatically act like ok was pressed (e.g. to automatize in batch)
+        set ask_to_tranform 0
+    }
+    if { $ask_to_tranform } {
         # Ask the user if it's ready to tranform
         set w [dialogwin_snit .gid._ask -title [_ "Transform"] -entrytext [_ "The model needs to be upgraded. Do you want to upgrade to new version? You can lose data"]]
         set action [$w createwindow]
