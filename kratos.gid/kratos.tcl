@@ -119,7 +119,8 @@ proc Kratos::Event_InitProblemtype { dir } {
     set activeapp_dom [spdAux::SetActiveAppFromDOM]
     if { $activeapp_dom == "" } {
         #open a window to allow the user select the app
-        after 500 [list spdAux::CreateInitialApplicationsWindow]
+        #(cancelled by Kratos::CancelInitialApplicationsWindow if the problemtype is unloaded or the app is chosen before)
+        set kratos_private(InitialApplicationsWindowAfter) [after 500 [list spdAux::CreateInitialApplicationsWindow]]
     }
 
 }
@@ -161,10 +162,23 @@ proc Kratos::SelectApplication { application dimension } {
     if { $dimension ni $dimensions } {
         error "the application $application allows the dimensions: [join $dimensions {, }]"
     }
+    Kratos::CancelInitialApplicationsWindow
     catch { spdAux::DestroyInitWindow }
     spdAux::SetSpatialDimmension $dimension
     apps::setActiveApp $application
     return [apps::getActiveAppId]
+}
+
+# Cancel the delayed opening of the App selection window, if it is still pending: when the
+# problemtype is unloaded before it fires its procs no longer exist ("invalid command name
+# spdAux::CreateInitialApplicationsWindow"), and an automation client that chooses the app
+# with the SelectApplication action does not need the window.
+proc Kratos::CancelInitialApplicationsWindow { } {
+    variable kratos_private
+    if { [info exists kratos_private(InitialApplicationsWindowAfter)] } {
+        after cancel $kratos_private(InitialApplicationsWindowAfter)
+        unset kratos_private(InitialApplicationsWindowAfter)
+    }
 }
 
 proc Kratos::InitGlobalVariables {dir} {
@@ -339,6 +353,7 @@ proc Kratos::_LoadGo {filespd} {
 }
 
 proc Kratos::Event_EndProblemtype { } {
+    Kratos::CancelInitialApplicationsWindow
     Kratos::Log "End session"
     # New event system need an unregister
     if {[GidUtils::VersionCmp "14.1.4d"] >= 0 } {
