@@ -436,7 +436,17 @@ proc Kratos::TransformProblemtype {old_dom old_filespd} {
     if {[GiDVersionCmp 14.1.1d] < 0} { W "The minimum GiD version for a transform is '14.1.1d'\n Click Ok to try it anyway (You may lose data)" }
 
     set ask_to_tranform 1
-    if { [GiD_Set AutomaticAnswers] } {
+    if { [GiD_Set AutomaticAnswers] && ([llength [info commands ::GiD_Question]] || [auto_load GiD_Question]) } {
+        # GiD driven by a program (e.g. an AI through gid-mcp): the question waits for its answer without stopping
+        # GiD (GiD_Question, GiD 18.3); without anybody to answer (batch mode) it takes the default, transform
+        GiD_Question ask -title [_ "Transform"] \
+            -text [_ "The model needs to be upgraded. Do you want to upgrade to new version? You can lose data"] \
+            -details [_ "The model was saved with the version %s of the Kratos data, and this Kratos has the version %s." \
+                [$old_dom @version ""] [gid_groups_conds::give_data_version]] \
+            -options {transform keep} -labels [list [_ "Upgrade"] [_ "Load without upgrading"]] -default transform \
+            -callback [list Kratos::TransformProblemtypeAnswer $old_dom $old_filespd]
+        return
+    } elseif { [GiD_Set AutomaticAnswers] } {
         set ask_to_tranform 0
     } elseif { [info exists ::Kratos_AskToTransform] && !$::Kratos_AskToTransform } {
         # old way set ::Kratos_AskToTransform to 0 to not not ask if transform and old model, 
@@ -450,7 +460,20 @@ proc Kratos::TransformProblemtype {old_dom old_filespd} {
         destroy $w
         if { $action < 1 } { Kratos::_LoadGo $old_filespd; return }
     }
+    Kratos::_TransformGo $old_dom $old_filespd
+}
 
+# the answer of the GiD_Question of TransformProblemtype
+proc Kratos::TransformProblemtypeAnswer {old_dom old_filespd option} {
+    if { $option eq "keep" } {
+        Kratos::_LoadGo $old_filespd
+        return "loaded without upgrading"
+    }
+    Kratos::_TransformGo $old_dom $old_filespd
+    return "upgraded"
+}
+
+proc Kratos::_TransformGo {old_dom old_filespd} {
     # Get the old app
     set old_activeapp_node [$old_dom selectNodes "//hiddenfield\[@n='activeapp'\]"]
     set old_activeapp ""
