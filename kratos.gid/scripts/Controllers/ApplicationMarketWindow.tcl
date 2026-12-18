@@ -30,7 +30,10 @@ proc spdAux::CreateInitialApplicationsWindow {} {
     spdAux::DestroyInitWindow
 
     InitWindow $w [_ "Kratos Multiphysics - Application market"] PreKratosWindowGeom "" "" 1 0
-    
+    # GiD does not create windows while they are disabled (batch, or a command of an automation client
+    # as gid-mcp running when this delayed window is opened)
+    if { ![winfo exists $w] } { return "" }
+
     ttk::frame $w.top
     spdAux::RegisterWindow $initwind
     
@@ -134,6 +137,7 @@ proc spdAux::CreateLauncherWindow { current_launcher available_apps {window_text
         set w $initwind
 
         InitWindow $w $window_text Kratos "" "" 1
+        if { ![winfo exists $w] } { return "" }
         set initwind $w
         ttk::frame $w.top
         ttk::label $w.top.title_text -text $action_text
@@ -213,6 +217,7 @@ proc spdAux::CreateDimensionWindow { } {
         set initwind .gid.win_dimension
         set w $initwind 
         InitWindow $w [_ "Kratos Multiphysics"] Kratos "" "" 1
+        if { ![winfo exists $w] } { return "" }
         set initwind $w
         spdAux::RegisterWindow $initwind
         ttk::frame $w.top

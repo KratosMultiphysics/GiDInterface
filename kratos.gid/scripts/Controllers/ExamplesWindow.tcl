@@ -60,6 +60,7 @@ proc Examples::StartWindow { {filter ""} } {
     Examples::DestroyExamplesWindow
     
     InitWindow $examples_window [_ "Kratos Multiphysics - Examples"] Kratos "" "" 1
+    if { ![winfo exists $examples_window] } { return 0 }
 
     spdAux::RegisterWindow $examples_window
 
