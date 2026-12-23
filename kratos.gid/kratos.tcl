@@ -349,11 +349,18 @@ proc Kratos::_LoadGo {filespd} {
     # Open the tree
     spdAux::OpenTree
 
-    after 500 {set ::Kratos::kratos_private(model_log_folder) [file join [GiD_Info Project ModelName].gid Logs]}
+    after 500 Kratos::SetModelLogFolder
+}
+
+proc Kratos::SetModelLogFolder { } {
+    set ::Kratos::kratos_private(model_log_folder) [file join [GiD_Info Project ModelName].gid Logs]
 }
 
 proc Kratos::Event_EndProblemtype { } {
     Kratos::CancelInitialApplicationsWindow
+    # The pending timers: their procs do not exist after unloading the problemtype
+    after cancel Kratos::AutoFlush
+    after cancel Kratos::SetModelLogFolder
     Kratos::Log "End session"
     # New event system need an unregister
     if {[GidUtils::VersionCmp "14.1.4d"] >= 0 } {

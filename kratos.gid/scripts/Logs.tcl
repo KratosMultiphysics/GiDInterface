@@ -84,7 +84,8 @@ return ""
 
 proc Kratos::AutoFlush {} {
     if {[info exists ::Kratos::kratos_private(allow_logs)] && $::Kratos::kratos_private(allow_logs)>0} {
-        after 5000 {Kratos::AutoFlush}
+        # cancelled by Kratos::Event_EndProblemtype
+        after 5000 Kratos::AutoFlush
     }
 }
 
