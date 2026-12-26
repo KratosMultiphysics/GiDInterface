@@ -119,6 +119,9 @@ proc ::Structural::xml::UpdateParts {domNode args} {
     set current [lindex [$domNode selectNodes "./group"] end]
     set element_name [get_domnode_attribute [$current selectNodes "./value\[@n = 'Element'\]"] v]
     set element [Model::getElement $element_name]
+    if {$element eq ""} {
+        error "The part [get_domnode_attribute $current n] has no valid element (Element: '$element_name')"
+    }
     set LocalAxesAutomaticFunction [$element getAttribute "LocalAxesAutomaticFunction"]
     if {$LocalAxesAutomaticFunction ne ""} {
         $LocalAxesAutomaticFunction $current
