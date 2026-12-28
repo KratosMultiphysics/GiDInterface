@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<container n="UpliftCoupling" pn="Uplift coupling" un="DamUpliftCoupling" icon="loads"
+    help="Global hydro-mechanical coupling settings shared by all straight-uplift conditions. Iterative coupling is supported only for Quasi-Static Newton-Raphson Mechanical and Thermo-Mechanical analyses. Automatic disables it with a warning for Dynamic, Arc-Length and UP analyses; explicit Enabled is rejected for those analyses. Circular Uplift is not affected. Requires a Kratos build with DAM-002 coupling support."
+    state="[checkStateByUniqueName DamTypeofProblem Mechanical DamTypeofProblem Thermo-Mechanical DamTypeofProblem UP_Mechanical DamTypeofProblem UP_Thermo-Mechanical]"
+    actualize_tree="1" open_window="0" tree_state="close">
+
+    <value n="Mode" pn="Coupling mode" un="DamUpliftCouplingMode" type="combo" v="Automatic"
+        values="Automatic,Enabled,Disabled"
+        dict="Automatic,Automatic (recommended),Enabled,Enabled,Disabled,Disabled"
+        help="Automatic enables iterative coupling for Quasi-Static Newton-Raphson Mechanical/Thermo-Mechanical analyses and disables it with a warning for unsupported analyses. Enabled requires a supported analysis and is rejected otherwise. Disabled always generates one-way uplift pressure. Circular Uplift is not affected."
+        update_proc="spdAux::RequestRefresh"/>
+
+    <container n="Advanced" pn="Advanced coupling settings" un="DamUpliftCouplingAdvanced"
+        icon="options" help="Convergence controls for the iterative hydro-mechanical uplift coupling."
+        state="[getStateFromXPathValue {string(../value[@n='Mode']/@v)} Automatic,Enabled]"
+        actualize_tree="1" open_window="0" tree_state="close">
+
+        <value n="max_iterations" pn="Maximum coupling iterations" un="DamUpliftCouplingMaxIterations"
+            type="integer" v="50" help="Maximum hydro-mechanical coupling iterations per time step. Integer >= 1."/>
+
+        <value n="pressure_relative_tolerance" pn="Pressure relative tolerance" un="DamUpliftCouplingPressureRelTol"
+            type="double" v="1e-8" help="Relative pressure convergence tolerance (dimensionless). Must be >= 0."/>
+
+        <value n="pressure_absolute_tolerance" pn="Pressure absolute tolerance" un="DamUpliftCouplingPressureAbsTol"
+            type="double" v="1e-4" unit_magnitude="P" units="Pa" help="Absolute pressure convergence tolerance (Pa). Must be >= 0."/>
+
+        <value n="joint_width_absolute_tolerance" pn="Joint width absolute tolerance" un="DamUpliftCouplingJointWidthAbsTol"
+            type="double" v="1e-7" unit_magnitude="L" units="m" help="Absolute joint-width convergence tolerance (m). Must be >= 0."/>
+
+        <value n="front_relative_tolerance" pn="Crack front relative tolerance" un="DamUpliftCouplingFrontRelTol"
+            type="double" v="1e-6" help="Relative crack-front convergence tolerance (dimensionless). Must be >= 0."/>
+
+        <value n="relaxation_factor" pn="Relaxation factor" un="DamUpliftCouplingRelaxationFactor"
+            type="double" v="1.0" help="Pressure relaxation factor. Must be greater than 0 and at most 1."/>
+
+        <value n="echo_level" pn="Echo level" un="DamUpliftCouplingEchoLevel"
+            type="combo" v="0" values="0,1,2,3" help="Coupling log verbosity: 0 (silent) to 3 (detailed)."/>
+    </container>
+</container>

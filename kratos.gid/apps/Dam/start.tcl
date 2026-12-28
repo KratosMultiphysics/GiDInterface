@@ -20,3 +20,9 @@ proc ::Dam::Init { app } {
     ::Dam::xml::Init
     ::Dam::write::Init
 }
+
+proc ::Dam::LoadModelEvent { filespd } {
+    # Existing projects saved before the dynamic uplift selector existed keep
+    # their stored joint group value; refresh only the selector options.
+    catch {::Dam::write::RefreshUpliftJointGroupSelectors}
+}

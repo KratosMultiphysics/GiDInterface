@@ -87,4 +87,16 @@
 	  ]]>
 	</proc>
 
+	<proc n='GetJointPartGroups' args='args'>
+	  <![CDATA[
+	  return [Dam::write::GetUpliftJointGroupValues]
+	  ]]>
+	</proc>
+
+	<proc n='GetJointPartGroupsDict' args='args'>
+	  <![CDATA[
+	  return [Dam::write::GetUpliftJointGroupDict]
+	  ]]>
+	</proc>
+
 </container>

@@ -6,6 +6,7 @@
     <include n="DirichletBoundaryConditions" active="1" path="apps/Dam/xml/DirichletBoundaryConditions.spd"/>
     <include n="Loads" active="1" path="apps/Dam/xml/Loads.spd" state="[HideIfUniqueName DamTypeofProblem Modal-Analysis]"/>
     <include n="Thermal Loads" active="1" path="apps/Dam/xml/ThermalLoads.spd" state="[HideIfUniqueName DamTypeofProblem Modal-Analysis]"/>
+    <include n="UpliftCoupling" active="1" path="apps/Dam/xml/UpliftCoupling.spd"/>
     <include n="Utilities" active="1" path="apps/Dam/xml/Utilities.spd"/>
     <include n="Solution" active="1" path="apps/Dam/xml/Solution.spd" state="[HideIfUniqueName DamTypeofProblem Modal-Analysis]"/>
     <include n="Results" active="1" path="apps/Dam/xml/Results.spd"/>
