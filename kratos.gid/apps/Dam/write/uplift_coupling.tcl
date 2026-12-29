@@ -117,16 +117,6 @@ proc ::Dam::write::GetUpliftJointGroupInfo { } {
     return [dict create candidates $candidates collisions $collisions]
 }
 
-proc ::Dam::write::GetUpliftJointGroupCandidates { } {
-    set info [::Dam::write::GetUpliftJointGroupInfo]
-    return [dict get $info candidates]
-}
-
-proc ::Dam::write::GetUpliftJointGroupCollisions { } {
-    set info [::Dam::write::GetUpliftJointGroupInfo]
-    return [dict get $info collisions]
-}
-
 proc ::Dam::write::GetUpliftJointGroupValues { } {
     set info [::Dam::write::GetUpliftJointGroupInfo]
     return [join [lsort [dict keys [dict get $info candidates]]] ","]
