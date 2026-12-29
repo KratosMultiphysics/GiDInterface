@@ -41,6 +41,22 @@ proc ::Dam::write::GetUpliftCouplingRawSetting { uniqueName default } {
     return [string trim $value]
 }
 
+proc ::Dam::write::GetLegacyUpliftCouplingRelaxationMethod { } {
+    set root ""
+    catch {set root [customlib::GetBaseRoot]}
+    if {$root eq ""} {return ""}
+    set nodes [list]
+    catch {set nodes [$root selectNodes "//value\[@un='DamUpliftCouplingRelaxationMethod'\]"]}
+    if {[llength $nodes] == 0} {return ""}
+    set node [lindex $nodes 0]
+    set value ""
+    catch {set value [string trim [write::getValueByNode $node]]}
+    if {$value eq ""} {
+        catch {set value [string trim [get_domnode_attribute $node v]]}
+    }
+    return $value
+}
+
 proc ::Dam::write::GetUpliftCouplingRawSettings { } {
     return [dict create \
         mode [::Dam::write::GetUpliftCouplingRawSetting "DamUpliftCouplingMode" "Automatic"] \
@@ -49,6 +65,7 @@ proc ::Dam::write::GetUpliftCouplingRawSettings { } {
         pressure_absolute_tolerance [::Dam::write::GetUpliftCouplingRawSetting "DamUpliftCouplingPressureAbsTol" "1e-4"] \
         joint_width_absolute_tolerance [::Dam::write::GetUpliftCouplingRawSetting "DamUpliftCouplingJointWidthAbsTol" "1e-7"] \
         front_relative_tolerance [::Dam::write::GetUpliftCouplingRawSetting "DamUpliftCouplingFrontRelTol" "1e-6"] \
+        legacy_relaxation_method [::Dam::write::GetLegacyUpliftCouplingRelaxationMethod] \
         relaxation_factor [::Dam::write::GetUpliftCouplingRawSetting "DamUpliftCouplingRelaxationFactor" "1.0"] \
         echo_level [::Dam::write::GetUpliftCouplingRawSetting "DamUpliftCouplingEchoLevel" "0"]]
 }
@@ -179,6 +196,14 @@ proc ::Dam::write::ResolveUpliftJointGroupName { selected candidates {collisions
     return $result
 }
 
+proc ::Dam::write::GetUpliftJointGroupExportName { groupName } {
+    set groupName [string trim $groupName]
+    if {$groupName eq ""} {return ""}
+    set writeGroupName $groupName
+    catch {set writeGroupName [write::GetWriteGroupName $groupName]}
+    return [write::transformGroupName $writeGroupName]
+}
+
 proc ::Dam::write::RefreshUpliftJointGroupSelectors { } {
     set conditionsRoute ""
     catch {set conditionsRoute [spdAux::getRoute [::Dam::write::GetAttribute conditions_un]]}
@@ -192,10 +217,20 @@ proc ::Dam::write::RefreshUpliftJointGroupSelectors { } {
         set conditionNodes [list]
         catch {set conditionNodes [$loadsNode selectNodes "condition\[@n='$conditionId'\]"]}
         foreach conditionNode $conditionNodes {
+            # Refresh both the condition template parameter and the parameter
+            # of every condition group. Old projects may have lost these
+            # dynamic attributes, while new groups inherit from the template.
+            set candidates [list]
+            catch {set candidates [$conditionNode selectNodes ".//value\[@n='joint_group_name'\]"]}
+            set directNode ""
+            catch {set directNode [$conditionNode find n joint_group_name]}
+            if {$directNode ne ""} {lappend candidates $directNode}
             foreach group [$conditionNode selectNodes "group"] {
-                set node ""
-                catch {set node [$group find n joint_group_name]}
-                if {$node eq ""} {continue}
+                set groupNode ""
+                catch {set groupNode [$group find n joint_group_name]}
+                if {$groupNode ne ""} {lappend candidates $groupNode}
+            }
+            foreach node $candidates {
                 # Restore the dynamic selector on projects saved before these
                 # attributes existed, preserving the stored selected value.
                 catch {$node setAttribute values {[GetJointPartGroups]}}
@@ -203,6 +238,79 @@ proc ::Dam::write::RefreshUpliftJointGroupSelectors { } {
             }
         }
     }
+}
+
+# Keeps valid joint-group selections pointing to the renamed Part group.
+# GiD renames interval child groups and their condition tree paths, but the
+# stored joint_group_name is a plain parameter value and must follow the
+# group explicitly. Only a group that is still a compatible joint Part group
+# is followed; renaming or deleting an unrelated/incompatible group leaves
+# the selection untouched so validation can reject it instead of guessing.
+proc ::Dam::write::HandleUpliftJointGroupRename { oldName newName } {
+    set oldName [string trim $oldName]
+    set newName [string trim $newName]
+    if {$oldName eq "" || $newName eq ""} {return}
+    if {[string first "//" $oldName] >= 0 || [string first "//" $newName] >= 0} {return}
+
+    set oldCanonical [::Dam::write::GetUpliftJointGroupExportName $oldName]
+    set newCanonical [::Dam::write::GetUpliftJointGroupExportName $newName]
+    if {$oldCanonical eq "" || $newCanonical eq ""} {return}
+
+    set info [::Dam::write::GetUpliftJointGroupInfo]
+    set candidates [dict get $info candidates]
+    set collisions [dict get $info collisions]
+
+    # GiD fires the event while its in-memory group tree may still expose the
+    # old name (it is updated right after the callback). Accept the renamed
+    # group as compatible if either the old or the new name is currently listed.
+    set renamedIsCandidate 0
+    foreach {name canonical} [list $oldName $oldCanonical $newName $newCanonical] {
+        if {![dict exists $candidates $canonical]} {continue}
+        if {[dict get $candidates $canonical] eq $name} {
+            set renamedIsCandidate 1
+            break
+        }
+        if {[dict exists $collisions $canonical] &&
+                $name in [dict get $collisions $canonical]} {
+            set renamedIsCandidate 1
+            break
+        }
+    }
+    if {!$renamedIsCandidate} {return}
+    set conditionsRoute ""
+    catch {set conditionsRoute [spdAux::getRoute [::Dam::write::GetAttribute conditions_un]]}
+    if {$conditionsRoute eq ""} {return}
+    set loadsNode [list]
+    catch {set loadsNode [[customlib::GetBaseRoot] selectNodes $conditionsRoute]}
+    if {$loadsNode eq ""} {return}
+
+    foreach conditionId [list "StraightUpliftLinePressure2D" "StraightUpliftSurfacePressure3D" "CircularUpliftSurfacePressure3D"] {
+        set conditionNodes [list]
+        catch {set conditionNodes [$loadsNode selectNodes "condition\[@n='$conditionId'\]"]}
+        foreach conditionNode $conditionNodes {
+            set valueNodes [list]
+            catch {set valueNodes [$conditionNode selectNodes "group/value\[@n='joint_group_name'\]"]}
+            set directNode ""
+            catch {set directNode [$conditionNode find n joint_group_name]}
+            if {$directNode ne ""} {lappend valueNodes $directNode}
+            foreach group [$conditionNode selectNodes "group"] {
+                set groupNode ""
+                catch {set groupNode [$group find n joint_group_name]}
+                if {$groupNode ne ""} {lappend valueNodes $groupNode}
+            }
+            foreach valueNode $valueNodes {
+                set current ""
+                catch {set current [string trim [write::getValueByNode $valueNode]]}
+                if {$current eq $oldCanonical || $current eq $oldName} {
+                    catch {gid_groups_conds::modify_value_node $valueNode $newCanonical}
+                    catch {$valueNode setAttribute v $newCanonical}
+                }
+            }
+        }
+    }
+
+    ::Dam::write::RefreshUpliftJointGroupSelectors
+    catch {spdAux::RequestRefresh}
 }
 
 proc ::Dam::write::GetUpliftConditionRecords { } {
@@ -352,6 +460,14 @@ proc ::Dam::write::ParseUpliftCouplingSettings { raw } {
     set frontRelTol [::Dam::write::_ParseUpliftCouplingNonNegativeDouble \
         [dict get $raw front_relative_tolerance] "front_relative_tolerance" messages]
 
+    set legacyRelaxationMethod ""
+    if {[dict exists $raw legacy_relaxation_method]} {
+        set legacyRelaxationMethod [string trim [dict get $raw legacy_relaxation_method]]
+    }
+    if {$legacyRelaxationMethod ne "" && $legacyRelaxationMethod ne "Constant"} {
+        lappend messages "Uplift coupling: saved Relaxation method '$legacyRelaxationMethod' is not supported. Use constant relaxation with relaxation_factor."
+    }
+
     set relaxationRaw [string trim [dict get $raw relaxation_factor]]
     set relaxationFactor 1.0
     if {$relaxationRaw eq "" || ![string is double -strict $relaxationRaw] || [regexp -nocase {nan|inf} $relaxationRaw]} {
@@ -425,7 +541,8 @@ proc ::Dam::write::GetUpliftCouplingJsonDict { } {
     set settings [dict get $parsed settings]
     set result [dict create enabled [expr {[dict get $decision enabled] ? "true" : "false"}]]
     foreach key [list max_iterations pressure_relative_tolerance pressure_absolute_tolerance \
-            joint_width_absolute_tolerance front_relative_tolerance relaxation_factor echo_level] {
+            joint_width_absolute_tolerance front_relative_tolerance \
+            relaxation_factor echo_level] {
         dict set result $key [dict get $settings $key]
     }
     return $result
