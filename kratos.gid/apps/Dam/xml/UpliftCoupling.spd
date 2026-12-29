@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <container n="UpliftCoupling" pn="Uplift coupling" un="DamUpliftCoupling" icon="loads"
-    help="Global hydro-mechanical coupling settings shared by all straight-uplift conditions. Iterative coupling is supported only for Quasi-Static Newton-Raphson Mechanical and Thermo-Mechanical analyses. Automatic disables it with a warning for Dynamic, Arc-Length and UP analyses; explicit Enabled is rejected for those analyses. Circular Uplift is not affected. Requires a Kratos build with DAM-002 coupling support."
+    help="Global hydro-mechanical coupling settings shared by all straight-uplift conditions. Iterative coupling is supported only for Quasi-Static Newton-Raphson Mechanical and Thermo-Mechanical analyses. Automatic disables it with a warning for Dynamic, Arc-Length and UP analyses; explicit Enabled is rejected for those analyses. Circular Uplift is not affected. Requires a Kratos build with hydro-mechanical uplift coupling support."
     state="[checkStateByUniqueName DamTypeofProblem Mechanical DamTypeofProblem Thermo-Mechanical DamTypeofProblem UP_Mechanical DamTypeofProblem UP_Thermo-Mechanical]"
     actualize_tree="1" open_window="0" tree_state="close">
 

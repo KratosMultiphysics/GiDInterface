@@ -1,7 +1,6 @@
-# Hydro-mechanical uplift coupling integration for DamApplication (DAM-002).
-# Requires the Kratos PR on branch dam/fix-uplift-joint-state implementing the
-# iterative uplift coupling and accepting hydro_mechanical_coupling in
-# UpliftConditionsProcess; older Kratos builds reject that key.
+# Hydro-mechanical uplift coupling integration for DamApplication.
+# Requires a Kratos build accepting hydro_mechanical_coupling in the straight
+# uplift process; older Kratos builds reject that key.
 # Supported: Mechanical/Thermo-Mechanical + Quasi-Static + Newton-Raphson.
 # Automatic disables coupling with a warning for Dynamic, Arc-Length and UP;
 # explicit Enabled is rejected for those analyses. Circular uplift is not
@@ -21,9 +20,9 @@ namespace eval ::Dam::write {
         echo_level "0"]
 }
 
-# Returns the value of a new coupling node. Missing nodes (from projects saved
-# before this interface version) fall back to the documented default; nodes
-# that exist but are empty are kept empty so validation can report them.
+# Returns the value of a coupling node. Missing nodes in older project files
+# fall back to the documented default; existing empty nodes are preserved so
+# validation can report them.
 proc ::Dam::write::GetUpliftCouplingRawSetting { uniqueName default } {
     set route ""
     catch {set route [spdAux::getRoute $uniqueName]}
