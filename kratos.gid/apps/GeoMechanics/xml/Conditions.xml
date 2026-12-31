@@ -25,6 +25,7 @@
 		 WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False"
 		 ElementType="Line"  ProcessName="ApplyWaterPressureProcess" VariableName="NORMAL_CONTACT_STRESS"
 		 help="Self weight application by means of the AssignVectorByDirectionProcess in the core" units="m/s^2" unit_magnitude="Acceleration" Water="True">
+    <symbol proc="Symbols::WaterLevel" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="Condition2D2N" KratosNameSmallDisplacement="Condition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="Condition2D3N" KratosNameSmallDisplacement="Condition2D3N"/>

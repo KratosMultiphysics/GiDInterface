@@ -70,6 +70,7 @@
 	  WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Volume" ProcessName="ImposeNodalReferenceTemperatureProcess" VariableName="NODAL_REFERENCE_TEMPERATURE"
     help="Application of the nodal reference temperature">
+    <symbol proc="Symbols::Temperature" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -83,6 +84,7 @@
 	  WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Surface" ProcessName="ImposeNodalReferenceTemperatureProcess" VariableName="NODAL_REFERENCE_TEMPERATURE"
     help="Application of the nodal reference temperature">
+    <symbol proc="Symbols::Temperature" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -96,6 +98,7 @@
 	  ImplementedInApplication="DamApplication" MinimumKratosVersion="13000" TypeofCondition="Thermal" Activate_construction="Yes" WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Surface" ProcessName="ImposeGroutingReferenceTemperatureProcess" VariableName="NODAL_REFERENCE_TEMPERATURE"
     help="Application of the nodal reference temperature at the time of grouting">
+    <symbol proc="Symbols::Temperature" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -107,6 +110,7 @@
  <ConditionItem n="GroutingTime3D" pn="Grouting Reference Temperature" ImplementedInFile="process_factory" TypeofProblem="Thermo-Mechanical,UP_Thermo-Mechanical" ImplementedInApplication="DamApplication" MinimumKratosVersion="13000" TypeofCondition="Thermal" Activate_construction="Yes" WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Volume" ProcessName="ImposeGroutingReferenceTemperatureProcess" VariableName="NODAL_REFERENCE_TEMPERATURE"
     help="Application of the nodal reference temperature at the time of grouting">
+    <symbol proc="Symbols::Temperature" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -121,6 +125,7 @@
 	  WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Line" ProcessName="ImposeUniformHeatFluxes" VariableName="FACE_HEAT_FLUX"
     help="Uniform Heat flux">
+    <symbol proc="Symbols::HeatFlux" orientation="global"/>
     <TopologyFeatures>
         <item  GeometryType="Line" nodes="2" KratosName="FluxCondition2D2N"/>
     </TopologyFeatures>
@@ -135,6 +140,7 @@
 	  WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Surface" ProcessName="ImposeUniformHeatFluxes" VariableName="FACE_HEAT_FLUX"
     help="Uniform Heat flux">
+    <symbol proc="Symbols::HeatFlux" orientation="global"/>
     <TopologyFeatures>
         <item  GeometryType="Triangle" nodes="3" KratosName="FluxCondition3D3N"/>
         <item  GeometryType="Quadrilateral" nodes="4" KratosName="FluxCondition3D4N"/>
@@ -151,6 +157,7 @@
 	  WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Line" ProcessName="ImposeTAmbientHeatFluxProcess" VariableName="FACE_HEAT_FLUX"
     help="T Ambient Heat flux">
+    <symbol proc="Symbols::Convection" orientation="global"/>
     <TopologyFeatures>
         <item  GeometryType="Line" nodes="2" KratosName="FluxCondition2D2N"/>
     </TopologyFeatures>
@@ -165,6 +172,7 @@
 	  WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Surface" ProcessName="ImposeTAmbientHeatFluxProcess" VariableName="FACE_HEAT_FLUX"
     help="T Ambient Heat flux">
+    <symbol proc="Symbols::Convection" orientation="global"/>
     <TopologyFeatures>
         <item  GeometryType="Triangle" nodes="3" KratosName="FluxCondition3D3N"/>
         <item  GeometryType="Quadrilateral" nodes="4" KratosName="FluxCondition3D4N"/>
@@ -181,6 +189,7 @@
 	WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Line" ProcessName="ImposeTSolAirHeatFluxProcess" VariableName="FACE_HEAT_FLUX"
     help="Heat flux according T Sol Air">
+    <symbol proc="Symbols::SolarFlux" orientation="global"/>
     <TopologyFeatures>
         <item  GeometryType="Line" nodes="2" KratosName="FluxCondition2D2N"/>
     </TopologyFeatures>
@@ -195,6 +204,7 @@
 	WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Surface" ProcessName="ImposeTSolAirHeatFluxProcess" VariableName="FACE_HEAT_FLUX"
     help="Heat flux according T Sol Air">
+    <symbol proc="Symbols::SolarFlux" orientation="global"/>
     <TopologyFeatures>
         <item  GeometryType="Triangle" nodes="3" KratosName="FluxCondition3D3N"/>
         <item  GeometryType="Quadrilateral" nodes="4" KratosName="FluxCondition3D4N"/>
@@ -211,6 +221,7 @@
 	  WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Volume" ProcessName="NoorzaiHeatSourceProcess" VariableName="HEAT_FLUX"
     help="Application of the Heat Source according to Noorzai Law">
+    <symbol proc="Symbols::HeatSource" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -224,6 +235,7 @@
 	  WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Surface" ProcessName="NoorzaiHeatSourceProcess" VariableName="HEAT_FLUX"
     help="Application of the Heat Source according to Noorzai Law">
+    <symbol proc="Symbols::HeatSource" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -238,6 +250,7 @@
 	  WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Volume" ProcessName="AzenhaHeatSourceProcess" VariableName="HEAT_FLUX"
     help="Application of the Heat Source according to Azenha Formulation">
+    <symbol proc="Symbols::HeatSource" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -251,6 +264,7 @@
 	  WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	  ElementType="Surface" ProcessName="AzenhaHeatSourceProcess" VariableName="HEAT_FLUX"
     help="Application of the Heat Source according to Azenha Formulation">
+    <symbol proc="Symbols::HeatSource" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -267,6 +281,7 @@
 	WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Volume" ProcessName="ApplyLoadVectorDamTableProcess" VariableName="VOLUME_ACCELERATION"
     help="Self weight application by means of the ApplyLoadVectorDamTableProcess in the core" units="m/s^2" unit_magnitude="Acceleration">
+    <symbol proc="Symbols::BodyAcceleration" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -285,6 +300,7 @@
 	WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Surface" ProcessName="ApplyLoadVectorDamTableProcess" VariableName="VOLUME_ACCELERATION"
     help="Self weight application by means of the ApplyLoadVectorDamTableProcess in the core" units="m/s^2" unit_magnitude="Acceleration">
+    <symbol proc="Symbols::BodyAcceleration" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -304,6 +320,7 @@
 		 WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Point load application by means of the AssignVectorByDirectionToConditionProcess in the core"
 		 units="N" unit_magnitude="F" VariableName="POINT_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="PointLoadCondition2D1N"/>
     </TopologyFeatures>
@@ -319,6 +336,7 @@
 		 WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on points, load vector referred to global axes"
 		 units="N" unit_magnitude="F" VariableName="POINT_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="PointLoadCondition3D1N"/>
     </TopologyFeatures>
@@ -334,6 +352,7 @@
 		 WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Moment on points, load vector referred to local axes"
 		 units="N*m" unit_magnitude="F*L" VariableName="POINT_MOMENT">
+    <symbol proc="Symbols::Moment" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="PointMomentCondition3D1N"/>
     </TopologyFeatures>
@@ -350,6 +369,7 @@
     WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False"
     ElementType="Line" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on lines, load vector referred to global axes"
     units="N/m" unit_magnitude="F/L" VariableName="LINE_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineLoadCondition2D2N" KratosNameSmallDisplacement="SmallDisplacementLineLoadCondition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="LineLoadCondition2D3N" KratosNameSmallDisplacement="SmallDisplacementLineLoadCondition2D3N"/>
@@ -367,6 +387,7 @@
     WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False" LargeDeformation="False"
     ElementType="Surface" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on surfaces, load vector referred to global axes"
     units="N/m^2" unit_magnitude="F/L^2" VariableName="SURFACE_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="SurfaceLoadCondition3D3N" KratosNameSmallDisplacement="SmallDisplacementSurfaceLoadCondition3D3N"/>
       <item  GeometryType="Triangle" nodes="6" KratosName="SurfaceLoadCondition3D6N" KratosNameSmallDisplacement="SmallDisplacementSurfaceLoadCondition3D6N"/>
@@ -387,6 +408,7 @@
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Line" ProcessName="HydrostaticConditionsProcess" help="Hydrostatic pressure on lines, oriented pointing against the line outer normal"
 	VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Hydrostatic" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineLoadCondition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="LineLoadCondition2D3N"/>
@@ -403,6 +425,7 @@
 	WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Surface" ProcessName="HydrostaticConditionsProcess" help="Normal Pressure on surfaces, oriented pointing against the surface outer normal"
 	VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Hydrostatic" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="SurfaceLoadCondition3D3N"/>
       <item  GeometryType="Triangle" nodes="6" KratosName="SurfaceLoadCondition3D6N"/>
@@ -422,6 +445,7 @@
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False" TypeofCondition="Mechanical"
 	ElementType="Line" ProcessName="HydrodynamicConditionsProcess" help="Hydrostatic + Hydrodynamic pressure on lines (based on the Westergaard Approximated Formula). Positive direction of acceleration: upstream to downstream. Hydrodinamic pressure just acts when the accelaration is negative, for positive accelerations hydrostatic pressure is used"
 	VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Hydrostatic" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineLoadCondition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="LineLoadCondition2D3N"/>
@@ -438,6 +462,7 @@
 	WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False" LargeDeformation="False" TypeofCondition="Mechanical"
 	ElementType="Surface" ProcessName="HydrodynamicConditionsProcess" help="Hydrostatic + Hydrodynamic pressure on surfaces (based on the Westergaard Approximated Formula). Positive direction of acceleration: upstream to downstream. Hydrodinamic pressure just acts when the accelaration is negative, for positive accelerations hydrostatic pressure is used."
     VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Hydrostatic" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="SurfaceLoadCondition3D3N"/>
       <item  GeometryType="Triangle" nodes="6" KratosName="SurfaceLoadCondition3D6N"/>
@@ -458,6 +483,7 @@
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False" TypeofCondition="Mechanical"
 	ElementType="Line" ProcessName="UpliftConditionsProcess" help="Uplift pressure on lines, oriented pointing against the line outer normal"
     VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Pressure" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineLoadCondition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="LineLoadCondition2D3N"/>
@@ -473,6 +499,7 @@
 	WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False" LargeDeformation="False" TypeofCondition="Mechanical"
 	ElementType="Surface" ProcessName="UpliftConditionsProcess" help="Uplift Pressure on surfaces, oriented pointing against the surface outer normal"
 	VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Pressure" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle"      nodes="3" KratosName="SurfaceLoadCondition3D3N"/>
       <item  GeometryType="Triangle"      nodes="6" KratosName="SurfaceLoadCondition3D6N"/>
@@ -491,6 +518,7 @@
 	WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False" LargeDeformation="False" TypeofCondition="Mechanical"
 	ElementType="Surface" ProcessName="CircularUpliftConditionsProcess" help="Uplift Pressure on surfaces, oriented pointing against the surface outer normal"
 	VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Pressure" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="SurfaceLoadCondition3D3N"/>
       <item  GeometryType="Triangle" nodes="6" KratosName="SurfaceLoadCondition3D6N"/>
@@ -569,6 +597,7 @@
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Line" ProcessName="FreeSurfaceProcess" help="Free surface condition for gravitational surface waves"
     VariableName="Dt2_PRESSURE">
+    <symbol proc="Symbols::WaterLevel" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="FreeSurfaceCondition2D2N"/>
     </TopologyFeatures>
@@ -583,6 +612,7 @@
 	WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Surface" ProcessName="FreeSurfaceProcess" help="Free surface condition for gravitational surface waves"
 	VariableName="Dt2_PRESSURE">
+    <symbol proc="Symbols::WaterLevel" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="FreeSurfaceCondition3D3N"/>
       <item  GeometryType="Quadrilateral" nodes="4" KratosName="FreeSurfaceCondition3D4N"/>

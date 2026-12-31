@@ -6,6 +6,7 @@
 	ImplementedInApplication="ConvectionDiffusionApplication" MinimumKratosVersion="9000"
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" SkinConditions="True" App="Fluid"
 	ElementType="Line" ProcessName="ApplyThermalFaceProcess" help="This process sets the interface thermal behavior">
+    <symbol proc="Symbols::ThermalInterface" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="ThermalFace2D2N"/>
     </TopologyFeatures>
@@ -23,6 +24,7 @@
 	ImplementedInApplication="ConvectionDiffusionApplication" MinimumKratosVersion="9000"
 	WorkingSpaceDimension="3D" LocalSpaceDimension="1" SkinConditions="True" App="Fluid"
 	ElementType="Surface" ProcessName="ApplyThermalFaceProcess" help="This process sets the interface thermal behavior">
+    <symbol proc="Symbols::ThermalInterface" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="ThermalFace3D3N"/>
       <item  GeometryType="Quadrilateral" nodes="4" KratosName="ThermalFace3D4N"/>
@@ -42,6 +44,7 @@
 	ImplementedInApplication="ConvectionDiffusionApplication" MinimumKratosVersion="9000"
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" SkinConditions="True" App="ConvectionDiffusion"
 	ElementType="Line" ProcessName="ApplyThermalFaceProcess" help="This process sets the interface thermal behavior">
+    <symbol proc="Symbols::ThermalInterface" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="ThermalFace2D2N"/>
     </TopologyFeatures>
@@ -56,6 +59,7 @@
 	ImplementedInApplication="ConvectionDiffusionApplication" MinimumKratosVersion="9000"
 	WorkingSpaceDimension="3D" LocalSpaceDimension="1" SkinConditions="True" App="ConvectionDiffusion"
 	ElementType="Surface" ProcessName="ApplyThermalFaceProcess" help="This process sets the interface thermal behavior">
+    <symbol proc="Symbols::ThermalInterface" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="ThermalFace3D3N"/>
       <item  GeometryType="Quadrilateral" nodes="4" KratosName="ThermalFace3D4N"/>

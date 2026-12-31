@@ -18,6 +18,7 @@
 				   ElementType              = "Line"
 				   function                 = "1"
                    help                     = "Applies an external thermal load">
+        <symbol proc="Symbols::HeatFlux" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -47,6 +48,7 @@
 				   ElementType              = "Surface"
 				   function                 = "1"
                    help                     = "Applies an external thermal load">
+        <symbol proc="Symbols::HeatFlux" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Triangle"      nodes="3" KratosName="SurfaceCondition3D3N"/>
             <item GeometryType="Quadrilateral" nodes="4" KratosName="SurfaceCondition3D4N"/>
@@ -77,6 +79,7 @@
 				   ElementType              = "Line"
 				   function                 = "1"
                    help                     = "Applies an external thermal load to free surface">
+        <symbol proc="Symbols::HeatFlux" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -106,6 +109,7 @@
 				   ElementType              = "Surface"
 				   function                 = "1"
                    help                     = "Applies an external thermal load to free surface">
+        <symbol proc="Symbols::HeatFlux" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Triangle"      nodes="3" KratosName="SurfaceCondition3D3N"/>
             <item GeometryType="Quadrilateral" nodes="4" KratosName="SurfaceCondition3D4N"/>
@@ -132,6 +136,7 @@
                    SkinConditions           = "True"
 				   ElementType              = "Line"
                    help                     = "Assigns the thermal behaviour of the boundary. If it is not set, adiabatic behaviour is assumed">
+        <symbol proc="Symbols::ThermalFace" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -156,6 +161,7 @@
                    SkinConditions           = "True"
 				   ElementType              = "Surface"
                    help                     = "Assigns the thermal behaviour of the boundary. If it is not set, adiabatic behaviour is assumed">
+        <symbol proc="Symbols::ThermalFace" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Triangle"      nodes="3" KratosName="SurfaceCondition3D3N"/>
             <item GeometryType="Quadrilateral" nodes="4" KratosName="SurfaceCondition3D4N"/>
@@ -181,6 +187,7 @@
                    SkinConditions           = "True"
 				   ElementType              = "Line"
                    help                     = "Assigns the thermal behaviour of the free surface. If it is not set, adiabatic behaviour is assumed">
+        <symbol proc="Symbols::ThermalFace" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -205,6 +212,7 @@
                    SkinConditions           = "True"
 				   ElementType              = "Surface"
                    help                     = "Assigns the thermal behaviour of the free surface. If it is not set, adiabatic behaviour is assumed">
+        <symbol proc="Symbols::ThermalFace" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Triangle"      nodes="3" KratosName="SurfaceCondition3D3N"/>
             <item GeometryType="Quadrilateral" nodes="4" KratosName="SurfaceCondition3D4N"/>

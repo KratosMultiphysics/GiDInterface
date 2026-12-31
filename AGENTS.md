@@ -24,6 +24,7 @@ A GiD *problemtype* (`kratos.gid/`) that lets users build Kratos Multiphysics mo
 | `kratos.gid/scripts/Model/` | In-memory model: Element, Condition, Material, Process, Solver… |
 | `kratos.gid/scripts/Writing/` | Generic writers for mdpa, submodelparts, materials, ProjectParameters, stages. |
 | `kratos.gid/scripts/Controllers/` | Windows: preferences, application market, examples, tree injections. |
+| `kratos.gid/scripts/Symbols/` | Symbols of loads and boundary conditions. A condition gets one with `<symbol proc="::Symbols::…" orientation="global"/>` in its catalogue; `Glyphs.tcl` has the drawings. |
 | `kratos.gid/scripts/Launch.tcl` | Execution modes (GiD python, pip, local compiled, docker) and dependency checks. |
 | `kratos.gid/exec/` | Per-mode, per-OS launch scripts (`*.win.bat`, `*.unix.bat`) and `MainKratos.py`. |
 | `kratos.gid/libs/` | Third-party Tcl libs — do not modify. |

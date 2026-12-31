@@ -5,6 +5,7 @@
 	ImplementedInApplication="CompressiblePotentialFlowApplication"
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" SkinConditions="True" VariableName="" App="Fluid"
 	ElementType="Line" ProcessName="FarFieldProcess" help="">
+    <symbol proc="Symbols::FarField" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
     </TopologyFeatures>
@@ -20,6 +21,7 @@
 	ImplementedInApplication="CompressiblePotentialFlowApplication"
 	WorkingSpaceDimension="3D" LocalSpaceDimension="2" SkinConditions="True" VariableName="" App="Fluid"
 	ElementType="Surface" ProcessName="FarFieldProcess" help="" >
+    <symbol proc="Symbols::FarField" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="SurfaceCondition3D3N"/>
     </TopologyFeatures>

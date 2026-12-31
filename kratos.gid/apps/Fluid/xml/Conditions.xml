@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ConditionList>
   <ConditionItem n="AutomaticInlet2D" pn="Automatic inlet velocity" ImplementedInFile=".cpp" Interval="Total" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="2D" LocalSpaceDimension="1" SkinConditions="True" VariableName="VELOCITY" App="Fluid" ElementType="Line" ProcessName="ApplyInletProcess" help="" units="m/s" unit_magnitude="Velocity">
+    <symbol proc="Symbols::Inlet" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="WallCondition2D2N"/>
     </TopologyFeatures>
@@ -9,6 +10,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="AutomaticInlet3D" pn="Automatic inlet velocity" ImplementedInFile=".cpp" Interval="Total" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="3D" LocalSpaceDimension="2" SkinConditions="True" VariableName="VELOCITY" App="Fluid" ElementType="Surface" ProcessName="ApplyInletProcess" help="" units="m/s" unit_magnitude="Velocity">
+    <symbol proc="Symbols::Inlet" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Triangle" nodes="3" KratosName="WallCondition3D3N"/>
     </TopologyFeatures>
@@ -17,6 +19,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="Outlet2D" pn="Outlet pressure" ImplementedInFile=".cpp" Interval="False" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="2D" LocalSpaceDimension="1" SkinConditions="True" VariableName="PRESSURE" App="Fluid" ElementType="Line" ProcessName="ApplyOutletProcess" help="Fixes the pressure" units="Pa" unit_magnitude="P">
+    <symbol proc="Symbols::Outlet" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="WallCondition2D2N"/>
     </TopologyFeatures>
@@ -28,6 +31,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="Outlet3D" pn="Outlet pressure" ImplementedInFile=".cpp" Interval="False" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="3D" LocalSpaceDimension="2" SkinConditions="True" VariableName="PRESSURE" App="Fluid" ElementType="Surface" ProcessName="ApplyOutletProcess" help="Fixes the pressure to a constant scalar value." units="Pa" unit_magnitude="P">
+    <symbol proc="Symbols::Outlet" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Triangle" nodes="3" KratosName="WallCondition3D3N"/>
     </TopologyFeatures>
@@ -39,6 +43,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="Slip2D" pn="Slip" ImplementedInFile=".cpp" Interval="False" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="2D" LocalSpaceDimension="1" SkinConditions="True" App="Fluid" ElementType="Line" ProcessName="ApplySlipProcess" help="" GroupBy="Condition">
+    <symbol proc="Symbols::Slip" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="WallCondition2D2N"/>
     </TopologyFeatures>
@@ -47,6 +52,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="Slip3D" pn="Slip" ImplementedInFile=".cpp" Interval="False" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="3D" LocalSpaceDimension="2" SkinConditions="True" App="Fluid" ElementType="Surface" ProcessName="ApplySlipProcess" help="" GroupBy="Condition">
+    <symbol proc="Symbols::Slip" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Triangle" nodes="3" KratosName="WallCondition3D3N"/>
     </TopologyFeatures>
@@ -55,6 +61,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="NoSlip2D" pn="No Slip" ImplementedInFile=".cpp" Interval="False" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="2D" LocalSpaceDimension="1" SkinConditions="True" App="Fluid" ElementType="Line" ProcessName="ApplyNoSlipProcess" help="">
+    <symbol proc="Symbols::Wall" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="WallCondition2D2N"/>
     </TopologyFeatures>
@@ -63,6 +70,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="NoSlip3D" pn="No Slip" ImplementedInFile=".cpp" Interval="False" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="3D" LocalSpaceDimension="2" SkinConditions="True" App="Fluid" ElementType="Surface" ProcessName="ApplyNoSlipProcess" help="">
+    <symbol proc="Symbols::Wall" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Triangle" nodes="3" KratosName="WallCondition3D3N"/>
     </TopologyFeatures>
@@ -71,6 +79,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="WallLaw2D" pn="Wall law" ImplementedInFile="" Interval="False" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="2D" LocalSpaceDimension="1" SkinConditions="True" App="Fluid" ElementType="Line" ProcessName="ApplyWallLawProcess" help="">
+    <symbol proc="Symbols::WallLaw" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName=""/>
     </TopologyFeatures>
@@ -79,6 +88,7 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="WallLaw3D" pn="Wall law" ImplementedInFile="" Interval="False" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="3D" LocalSpaceDimension="2" SkinConditions="True" App="Fluid" ElementType="Surface" ProcessName="ApplyWallLawProcess" help="">
+    <symbol proc="Symbols::WallLaw" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Triangle" nodes="3" KratosName=""/>
     </TopologyFeatures>
@@ -87,24 +97,28 @@
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="VelocityConstraints2D" pn="Custom velocity constraints" ImplementedInFile=".cpp" Interval="Total" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="2D" LocalSpaceDimension="2" SkinConditions="False" ElementType="Line" App="Fluid" ProcessName="AssignVectorVariableProcess" VariableName="VELOCITY" help="" units="m/s" unit_magnitude="Velocity">
+    <symbol proc="Symbols::Velocity" orientation="global"/>
     <TopologyFeatures></TopologyFeatures>
     <DegreesOfFreedom></DegreesOfFreedom>
     <inputs></inputs>
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="VelocityConstraints3D" pn="Custom velocity constraints" ImplementedInFile=".cpp" Interval="Total" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" App="Fluid" WorkingSpaceDimension="3D" LocalSpaceDimension="3" SkinConditions="False" ElementType="Surface" ProcessName="AssignVectorVariableProcess" VariableName="VELOCITY" help="" units="m/s" unit_magnitude="Velocity">
+    <symbol proc="Symbols::Velocity" orientation="global"/>
     <TopologyFeatures></TopologyFeatures>
     <DegreesOfFreedom></DegreesOfFreedom>
     <inputs></inputs>
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="PressureConstraints2D" pn="Custom pressure constraints" ImplementedInFile=".cpp" Interval="Total" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" WorkingSpaceDimension="2D" LocalSpaceDimension="2" SkinConditions="False" ElementType="Point,Line" App="Fluid" ProcessName="AssignScalarVariableProcess" VariableName="PRESSURE" help="" units="Pa" unit_magnitude="P">
+    <symbol proc="Symbols::ScalarPressure" orientation="global"/>
     <TopologyFeatures></TopologyFeatures>
     <DegreesOfFreedom></DegreesOfFreedom>
     <inputs></inputs>
     <outputs></outputs>
   </ConditionItem>
   <ConditionItem n="PressureConstraints3D" pn="Custom pressure constraints" ImplementedInFile=".cpp" Interval="Total" ImplementedInApplication="FluidApplication" MinimumKratosVersion="9000" App="Fluid" WorkingSpaceDimension="3D" LocalSpaceDimension="3" SkinConditions="False" ElementType="Point,Line,Surface" ProcessName="AssignScalarVariableProcess" VariableName="PRESSURE" help="" units="Pa" unit_magnitude="P">
+    <symbol proc="Symbols::ScalarPressure" orientation="global"/>
     <TopologyFeatures></TopologyFeatures>
     <DegreesOfFreedom></DegreesOfFreedom>
     <inputs></inputs>

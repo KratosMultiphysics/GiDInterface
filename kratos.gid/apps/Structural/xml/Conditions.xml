@@ -6,6 +6,7 @@
 		 WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False"
 		 ElementType="Line,Surface,Volume" ProcessName="AssignVectorByDirectionProcess" VariableName="VOLUME_ACCELERATION"
 		 help="Self weight application by means of the AssignVectorByDirectionProcess in the core" units="m/s^2" unit_magnitude="Acceleration">
+    <symbol proc="Symbols::SelfWeight" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -24,6 +25,7 @@
 		 WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False"
 		 ElementType="Line,Surface"  ProcessName="AssignVectorByDirectionProcess" VariableName="VOLUME_ACCELERATION"
 		 help="Self weight application by means of the AssignVectorByDirectionProcess in the core" units="m/s^2" unit_magnitude="Acceleration">
+    <symbol proc="Symbols::SelfWeight" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -42,6 +44,7 @@
 		 WorkingSpaceDimension="2Da" LocalSpaceDimension="0" RequiresLocalAxes="False"
 		 ElementType="Line,Surface"  ProcessName="AssignVectorByDirectionProcess" VariableName="VOLUME_ACCELERATION"
 		 help="Self weight application by means of the AssignVectorByDirectionProcess in the core" units="m/s^2" unit_magnitude="Acceleration">
+    <symbol proc="Symbols::SelfWeight" orientation="global"/>
     <TopologyFeatures>
     </TopologyFeatures>
     <inputs>
@@ -60,6 +63,7 @@
 		 WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Point load application by means of the AssignVectorByDirectionToConditionProcess in the core"
 		 units="N" unit_magnitude="F" VariableName="POINT_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="PointLoadCondition2D1N"/>
     </TopologyFeatures>
@@ -74,6 +78,7 @@
 		 WorkingSpaceDimension="2Da" LocalSpaceDimension="0" RequiresLocalAxes="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Point load application by means of the AssignVectorByDirectionToConditionProcess in the core"
 		 units="N/m" unit_magnitude="F/L" VariableName="POINT_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="AxisymPointLoadCondition2D1N"/>
     </TopologyFeatures>
@@ -89,6 +94,7 @@
 		 WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on points, load vector referred to global axes"
 		 units="N" unit_magnitude="F" VariableName="POINT_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="PointLoadCondition3D1N"/>
     </TopologyFeatures>
@@ -104,6 +110,7 @@
 		 WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Moment on points, load vector referred to local axes"
 		 units="N*m" unit_magnitude="F*L" VariableName="POINT_MOMENT">
+    <symbol proc="Symbols::Moment" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="PointMomentCondition3D1N"/>
     </TopologyFeatures>
@@ -119,6 +126,7 @@
     WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False"
     ElementType="Line" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on lines, load vector referred to global axes"
     units="N/m" unit_magnitude="F/L" VariableName="LINE_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineLoadCondition2D2N" KratosNameSmallDisplacement="SmallDisplacementLineLoadCondition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="LineLoadCondition2D3N" KratosNameSmallDisplacement="SmallDisplacementLineLoadCondition2D3N"/>
@@ -135,6 +143,7 @@
     WorkingSpaceDimension="2Da" LocalSpaceDimension="1" RequiresLocalAxes="False"
     ElementType="Line" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on lines, load vector referred to global axes"
     units="N/m" unit_magnitude="F/L" VariableName="LINE_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="AxisymLineLoadCondition2D2N" KratosNameSmallDisplacement="SmallDisplacementAxisymLineLoadCondition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="AxisymLineLoadCondition2D3N" KratosNameSmallDisplacement="SmallDisplacementAxisymLineLoadCondition2D3N"/>
@@ -151,6 +160,7 @@
     WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False"
     ElementType="Surface"  ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on surfaces, load vector referred to global axes"
     units="N/m^2" unit_magnitude="F/L^2" VariableName="SURFACE_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle"      nodes="3" KratosName="SurfaceLoadCondition3D3N" KratosNameSmallDisplacement="SmallDisplacementSurfaceLoadCondition3D3N"/>
       <item  GeometryType="Triangle"      nodes="6" KratosName="SurfaceLoadCondition3D6N" KratosNameSmallDisplacement="SmallDisplacementSurfaceLoadCondition3D6N"/>
@@ -170,6 +180,7 @@
 		 WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False"
 		 ElementType="Line" ProcessName="AssignLinearPressureProcess" FormerProcessName="AssignScalarVariableToConditionProcess" help="Normal pressure on lines, oriented pointing against the line outer normal"
 		 units="Pa" unit_magnitude="P" VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Pressure" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineLoadCondition2D2N" KratosNameSmallDisplacement="SmallDisplacementLineLoadCondition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="LineLoadCondition2D3N" KratosNameSmallDisplacement="SmallDisplacementLineLoadCondition2D3N"/>
@@ -186,6 +197,7 @@
 		 WorkingSpaceDimension="2Da" LocalSpaceDimension="1" RequiresLocalAxes="False"
 		 ElementType="Line" ProcessName="AssignLinearPressureProcess" FormerProcessName="AssignScalarVariableToConditionProcess" help="Normal pressure on lines, oriented pointing against the line outer normal"
 		 units="Pa" unit_magnitude="P" VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Pressure" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="AxisymLineLoadCondition2D2N"/>
       <item  GeometryType="Line" nodes="3" KratosName="AxisymLineLoadCondition2D3N"/>
@@ -202,6 +214,7 @@
 		 WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False"
 		 ElementType="Surface" ProcessName="AssignScalarVariableToConditionProcess" help="Normal Pressure on surfaces, oriented pointing against the surface outer normal"
 		 units="Pa" unit_magnitude="P" VariableName="POSITIVE_FACE_PRESSURE">
+    <symbol proc="Symbols::Pressure" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle"      nodes="3" KratosName="SurfaceLoadCondition3D3N"/>
       <item  GeometryType="Triangle"      nodes="6" KratosName="SurfaceLoadCondition3D6N"/>
