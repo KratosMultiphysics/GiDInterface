@@ -31,6 +31,7 @@ proc ::Dam::write::getParametersDict { } {
 
     ### Load processes
     set mechanical_load_process_list [::write::getConditionsParametersDict DamLoads]
+    set mechanical_load_process_list [Dam::write::ApplyUpliftCouplingToLoadProcessList $mechanical_load_process_list]
     set thermal_load_process_list [::write::getConditionsParametersDict DamThermalLoads]
     set condition_load_process_list [Dam::write::ChangeFileNameforTableid [concat $mechanical_load_process_list $thermal_load_process_list]]
     # Initial-state save/load processes are global (not condition-based), so they
@@ -291,7 +292,7 @@ proc ::Dam::write::GetSolverSettingsDict { } {
         } else {
             ### Mechanical Settings
             set mechanicalSolverSettingsDict [dict create]
-            dict set mechanicalSolverSettingsDict solution_type [write::getValue DamMechaSoluType]
+            dict set mechanicalSolverSettingsDict solution_type [Dam::write::GetMechanicalSolutionType]
             dict set mechanicalSolverSettingsDict strategy_type [write::getValue DamSolStrat]
             dict set mechanicalSolverSettingsDict scheme_type [write::getValue DamScheme]
             set mechanicalSolverSettingsDict [dict merge $mechanicalSolverSettingsDict [::write::getSolutionStrategyParametersDict $MechanicalSolutionStrategyUN $MechanicalSchemeUN $MechanicalDataParametersUN] ]
@@ -1302,6 +1303,13 @@ proc ::Dam::write::writeValidateEvent { } {
                 W "Export final state entries do not cover structural part(s): [join $missing {, }]. The exported state set is partial."
             }
         }
+    }
+
+    set upliftValidation [Dam::write::ValidateUpliftCouplingSetup]
+    incr problem [dict get $upliftValidation problems]
+    lappend messages {*}[dict get $upliftValidation errors]
+    foreach warning [dict get $upliftValidation warnings] {
+        W $warning
     }
 
     return [list $problem $messages]

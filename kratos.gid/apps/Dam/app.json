@@ -18,6 +18,7 @@
         "examples/ThermoMechaDam3D.tcl",
         "xml/XmlController.tcl",
         "write/write.tcl",
+        "write/uplift_coupling.tcl",
         "write/writeProjectParameters.tcl"
     ],
     "start_script":"::Dam::Init",
