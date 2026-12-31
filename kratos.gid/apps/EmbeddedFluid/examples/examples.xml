@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="Fluid">
-    <Example id="EmbeddedFluidCylinderInFlow3D" app="EmbeddedFluid" logo="EmbeddedCylinderInFlow3D.png" name="Cylinder in flow 3D" dim="3D" cmd="::EmbeddedFluid::examples::CylinderInFlow::Init">
-        <Description></Description>
+    <Example id="EmbeddedFluidCylinderInFlow3D" app="EmbeddedFluid" logo="EmbeddedCylinderInFlow3D.png" name="Embedded cylinder in flow 3D" dim="3D" cmd="::EmbeddedFluid::examples::CylinderInFlow::Init">
+        <Description>
+            Channel with a cylinder, as in the example of Fluid dynamics, but the cylinder is not meshed with the fluid: it cuts the mesh.
+
+            - Parabolic inlet, defined by a function
+            - Useful to compare the embedded formulation with the standard one
+            - 45 seconds in steps of 0.1 s
+        </Description>
     </Example>
 </Group>

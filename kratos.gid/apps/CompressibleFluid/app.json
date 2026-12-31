@@ -1,6 +1,9 @@
 {
     "id": "CompressibleFluid",
-    "name": "Compressible Fluid",
+    "name": "Compressible fluid",
+    "categories": ["fluid"],
+    "keywords": "CFD Euler Navier-Stokes shock supersonic gas",
+    "description": "Flow of gases at high speed, where the density changes: shock waves, supersonic flow.\n\n- Compressible Navier-Stokes equations, solved with an explicit scheme\n- Conditions on density, momentum and energy",
     "prefix": "FL",
     "themed": false,
     "kratos_name": "FluidDynamicsApplication",
@@ -46,6 +49,5 @@
         "write_mdpa_mode": "geometries"
     },
     "main_launch_file": "python/MainKratos.py",
-    "examples": "examples/examples.xml",
-    "description": ""
+    "examples": "examples/examples.xml"
 }

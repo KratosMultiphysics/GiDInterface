@@ -1,6 +1,9 @@
 {
     "id": "ConjugateHeatTransfer",
-    "name": "ConjugateHeatTransfer",
+    "name": "Conjugate heat transfer",
+    "categories": ["thermal", "fluid", "coupled"],
+    "keywords": "CHT cooling convection conduction temperature CFD",
+    "description": "Heat exchange between a fluid and the solid in contact with it: cooling of components, heat exchangers.\n\n- Flow and temperature in the fluid, and conduction in the solid\n- Both are coupled at the thermal interface, defined on each side",
     "prefix": "CHT",
     "themed": false,
     "kratos_name": "ConvectionDiffusionApplication",

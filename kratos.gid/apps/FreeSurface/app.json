@@ -1,6 +1,9 @@
 {
     "id": "FreeSurface",
-    "name": "FreeSurface",
+    "name": "Free surface",
+    "categories": ["fluid"],
+    "keywords": "CFD level set porous Darcy filling",
+    "description": "Flow of a liquid with a free surface on a fixed mesh: filling, spillways, tanks. The position of the liquid is given by a distance function.\n\n- Initial free surface defined by the user\n- Porous zones with linear and nonlinear Darcy coefficients",
     "prefix": "FL",
     "themed": false,
     "kratos_name": "FreeSurfaceapplication",

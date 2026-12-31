@@ -1,192 +1,128 @@
-
 namespace eval ::spdAux {
-    variable info_main_window_text
     variable application_window_id
     set application_window_id .gid.win_app_selection
 }
 
+# Called when a new model starts, some time after loading the problemtype
 proc spdAux::CreateInitialApplicationsWindow {} {
-    variable initwind
     variable must_open_init_window
-    variable application_window_id
-    
-    # No graphics, no window
-    if { [GidUtils::IsTkDisabled] } {
-        return 0
-    }
-    
+
     # Sometimes we dont need the window (load event)
     if {$must_open_init_window == 0} {return ""}
 
     # If we have an active app, dont open this window
     if {[apps::getActiveApp] ne ""} {return ""}
-    
-    
-    # Window creation
-    set w $application_window_id
-    set initwind $w
+
+    spdAux::OpenApplicationsWindow
+}
+
+# Window to choose the application and the dimension of the model. If the model already has
+# an application it can not be changed, so the window is not opened.
+#    only_apps: show only these applications (the ones of a launcher)
+proc spdAux::OpenApplicationsWindow { {only_apps ""} {title ""} } {
+    variable initwind
+    variable application_window_id
+
+    # No graphics, no window
+    if { [GidUtils::IsTkDisabled] } {return ""}
+    if { [spdAux::ModelHasApplication] } {return ""}
+
     # Close everything else
     gid_groups_conds::close_all_windows
-    spdAux::DestroyInitWindow
+    spdAux::DestroyWindows
 
-    InitWindow $w [_ "Kratos Multiphysics - Application market"] PreKratosWindowGeom "" "" 1 0
-    # GiD does not create windows while they are disabled (batch, or a command of an automation client
-    # as gid-mcp running when this delayed window is opened)
-    if { ![winfo exists $w] } { return "" }
+    set w $application_window_id
+    set initwind $w
+    if {$title eq ""} {set title [_ "Kratos Multiphysics - Choose an application"]}
+    if { ![Gallery::OpenWindow $w $title PreKratosApplicationsWindowGeom 150 36] } {return ""}
+    spdAux::RegisterWindow $w
 
-    ttk::frame $w.top
-    spdAux::RegisterWindow $initwind
-    
-    # List of applications -> by family
-    ttk::labelframe $w.applications -text " Applications " -relief ridge 
-    
-    set appsid [::apps::getAllApplicationsID 0]
-    set appspn [::apps::getAllApplicationsName 0]
-    
-    set col 0
-    set row 0
-    foreach appname $appspn appid $appsid {
-        if {[apps::isPublic $appid] && [apps::isProductionAvailable $appid] } {
-            # W "Application $appid is public and production available"
-            set img [::apps::getImgFrom $appid]
-            ttk::button $w.applications.img$appid -image $img -command [list apps::setActiveApp $appid]
-            ttk::label $w.applications.text$appid -text $appname
-            
-            grid $w.applications.img$appid -column $col -row $row
-            grid $w.applications.text$appid -column $col -row [expr $row +1]
-            
-            bind $w.applications.img$appid <Enter> {::spdAux::PlaceInformationWindowByPath %W applications}
-
-            incr col
-            if {$col >= 5} {set col 0; incr row; incr row}
-        }
+    set items [list ]
+    foreach appid [apps::getSelectableApplications $only_apps] {
+        lappend items [spdAux::GetApplicationItem $appid]
     }
+    Gallery::Create $w.gallery -items $items -categories [apps::getCategories] -welcome [_ "Choose the kind of problem that you want to solve.
 
-    # List of tools
-    ttk::labelframe $w.tools -text " Tools " -relief ridge 
-    set toolsid [::apps::getAllApplicationsID 2]
-    set toolspn [::apps::getAllApplicationsName 2]
-    set col 0
-    set row 0
-    foreach toolname $toolspn toolid $toolsid {
-        if {[apps::isPublic $toolid]} {
-            set img [::apps::getImgFrom $toolid]
-            set img_button $w.tools.img$toolid
-            ttk::button $img_button -image $img -command [list apps::setActiveApp $toolid]
-            ttk::label $w.tools.text$toolid -text $toolname
-            
-            grid $img_button -column $col -row $row
-            grid $w.tools.text$toolid -column $col -row [expr $row +1]
-            bind $w.tools.img$toolid <Enter> {::spdAux::PlaceInformationWindowByPath %W tools}
-                        
-            incr col
-            if {$col >= 5} {set col 0; incr row; incr row}
-        }
-    }
-    
-    # More button
+Select an application to read what it does, and then the dimension of the model. The data tree is prepared with the options of that application.
+
+- Double click or Enter also starts the application
+- The examples are complete models, ready to mesh and calculate
+
+A model has only one application. To use another one, create a new model."]
+
+    # Bottom buttons
+    ttk::frame $w.buttons
+    ttk::button $w.buttons.examples -text [_ "Examples"] -command [list Examples::StartWindow]
+    ttk::button $w.buttons.preferences -text [_ "Preferences"] -command [list PreferencesWindow kratos_preferences]
+    grid $w.buttons.examples $w.buttons.preferences -padx 4 -pady 6
     if {[Kratos::IsDeveloperMode]} {
-        set more_path [file nativename [file join $::Kratos::kratos_private(Path) images "more.png"] ]
-        set img [gid_themes::GetImage $more_path Kratos]
-        ttk::button $w.tools.img_more -image $img -command [list VisitWeb "https://github.com/KratosMultiphysics/GiDInterface"]
-        ttk::label $w.tools.text_more -text "More..."
-
-        grid $w.tools.img_more -column $col -row $row
-        grid $w.tools.text_more -column $col -row [expr $row +1]
-        incr col
-        if {$col >= 5} {set col 0; incr row; incr row}
+        ttk::button $w.buttons.github -text "GitHub" -command [list VisitWeb "https://github.com/KratosMultiphysics/GiDInterface"]
+        grid $w.buttons.github -row 0 -column 2 -padx 4 -pady 6
     }
 
-    # Information panel
-    ttk::labelframe $w.info -text " Information " -relief ridge 
-    ttk::label $w.info.text -textvariable ::spdAux::info_main_window_text
-    grid $w.info.text
-
-    # Settings
-    set settings_path [file nativename [file join $::Kratos::kratos_private(Path) images "settings.png"] ]
-    set img [gid_themes::GetImage $settings_path Kratos]
-    if {[GidUtils::VersionCmp "14.1.4d"] <0 } { set cmd  [list ChangeVariables kratos_preferences] } {set cmd  [list PreferencesWindow kratos_preferences]}
-    ttk::button $w.tools.img_preferences -image $img -command $cmd
-    ttk::label $w.tools.text_preferences -text "Preferences"
-    grid $w.tools.img_preferences -column $col -row $row
-    grid $w.tools.text_preferences -column $col -row [expr $row +1]
-    incr col
-    if {$col >= 5} {set col 0; incr row; incr row}
-    
-    grid $w.top
-    # grid $w.top.title_text
-    
-    grid $w.applications
-    grid $w.tools -columnspan 5 -sticky w
-    grid $w.info -columnspan 5 -sticky we
+    grid $w.gallery -sticky nsew
+    grid $w.buttons -sticky w
+    grid columnconfigure $w 0 -weight 1
+    grid rowconfigure $w 0 -weight 1
+    Gallery::Focus $w.gallery
 }
 
-proc spdAux::CreateLauncherWindow { current_launcher available_apps {window_text "Applications"} {action_text "Select an application"} } {
-    set initwind $::spdAux::initwind
+# The launchers and the examples window are also "apps", but they do not have model data
+proc spdAux::ModelHasApplication { } {
+    set app [apps::getActiveApp]
+    return [expr {$app ne "" && [$app getProperty dimensions] ne ""}]
+}
 
-    set root [customlib::GetBaseRoot]
-    set nd [ [$root selectNodes "value\[@n='nDim'\]"] getAttribute v]
-    if { $nd ne "undefined" } {
-        
-    } {
-        [$root selectNodes "value\[@n='nDim'\]"] setAttribute v wait
+# Data of an application for the gallery
+proc spdAux::GetApplicationItem { appid } {
+    set app [apps::getAppById $appid]
+    set dimensions [$app getProperty dimensions]
 
-        set initwind $::spdAux::application_window_id
-        spdAux::DestroyWindows
-        spdAux::RegisterWindow $initwind
-        set w $initwind
-
-        InitWindow $w $window_text Kratos "" "" 1
-        if { ![winfo exists $w] } { return "" }
-        set initwind $w
-        ttk::frame $w.top
-        ttk::label $w.top.title_text -text $action_text
-        ttk::frame $w.applications  -relief ridge
-        set i 0
-        set column 0
-        set row 0
-        foreach app $available_apps {
-            # check if app exists
-            if {![::apps::appExists $app]} {continue}
-            set img [::apps::getImgFrom $app]
-            set app_publicname [[::apps::getAppById $app] getPublicName]
-            set but [ttk::button $w.applications.img$app -image $img -command [list ::spdAux::ChangeAppTo $current_launcher $app] ]
-            bind $w.applications.img$app <Enter> {::spdAux::PlaceInformationWindowByPath %W applications}
-            ttk::label $w.applications.text$app -text $app_publicname
-            grid $w.applications.img$app -column $column -row $row
-            grid $w.applications.text$app -column $column -row [expr $row +1]
-            incr i
-            incr column
-            if {$column >= 5} {set column 0; incr row; incr row}
-        }
-        grid $w.top
-        grid $w.top.title_text
-
-        grid $w.applications
-
-        # Information panel
-        set ::spdAux::info_main_window_text ""
-        ttk::labelframe $w.info -text " Information " -relief ridge 
-        ttk::label $w.info.text -textvariable ::spdAux::info_main_window_text
-        grid $w.info.text
-        grid $w.info -sticky we
+    set short_names [list ]
+    set names [list ]
+    set actions [list ]
+    foreach dimension $dimensions {
+        lappend short_names [string map {2Da "2D axi"} $dimension]
+        lappend names [spdAux::GetDimensionName $dimension]
+        lappend actions [list [_ "Start in %s" [spdAux::GetDimensionName $dimension]] [list spdAux::StartApplication $appid $dimension]]
     }
 
+    set details [join $names ", "]
+    if {![$app isProductionReady]} {append details "\n" [_ "In development, not included in the releases"]}
+
+    set links [list ]
+    set num_examples [llength [Examples::GetExamplesOfApp $appid]]
+    if {$num_examples > 0} {
+        lappend links [list [_ "See its examples (%s)" $num_examples] [list Examples::StartWindow $appid]]
+    }
+
+    return [dict create id $appid name [apps::getDisplayName $appid] image [apps::getImgFrom $appid] \
+        subtitle [join $short_names " \u00b7 "] details $details description [$app getProperty description] \
+        keywords "$appid [$app getPublicName] [$app getProperty keywords]" categories [$app getProperty categories] \
+        actions $actions links $links]
 }
 
-proc spdAux::ChangeAppTo {current_launcher appid} {
-    spdAux::deactiveApp $current_launcher
-    spdAux::SetSpatialDimmension undefined
+proc spdAux::GetDimensionName { dimension } {
+    return [string map [list 2Da [_ "2D axisymmetric"]] $dimension]
+}
+
+# Start a new model with this application and dimension
+proc spdAux::StartApplication { appid dimension } {
+    Kratos::CancelInitialApplicationsWindow
+    spdAux::DestroyWindows
+    spdAux::SetSpatialDimmension $dimension
     apps::setActiveApp $appid
 }
 
-
-proc spdAux::PlaceInformationWindowByPath {win_path what} {
-    variable application_window_id
-    set app_id [string trimleft $win_path $application_window_id.$what.img]
-    set app [::apps::getAppById $app_id]
-    set description [$app getProperty description]
-    set ::spdAux::info_main_window_text $description
+# Window of the launchers (FluidLauncher...): the same one, only with their applications
+proc spdAux::CreateLauncherWindow { current_launcher available_apps {window_text ""} {action_text ""} } {
+    set root [customlib::GetBaseRoot]
+    set nd [$root selectNodes "value\[@n='nDim'\]"]
+    if { [$nd getAttribute v] eq "undefined" } {
+        # Do not ask for the dimension of the launcher
+        $nd setAttribute v wait
+        spdAux::OpenApplicationsWindow $available_apps $window_text
+    }
 }
 
 proc spdAux::DestroyInitWindow { } {

@@ -1,6 +1,9 @@
 {
     "id": "Buoyancy",
     "name": "Buoyancy",
+    "categories": ["thermal", "fluid", "coupled"],
+    "keywords": "natural convection Boussinesq heat temperature CFD",
+    "description": "Flow of a fluid that moves because of its temperature differences, known as natural convection: air in a heated room, cavities, plumes.\n\n- Fluid dynamics coupled with convection-diffusion\n- Boussinesq approximation: the density only changes in the gravity force",
     "prefix": "Buoyancy_",
     "themed": false,
     "kratos_name": "Buoyancyapplication",

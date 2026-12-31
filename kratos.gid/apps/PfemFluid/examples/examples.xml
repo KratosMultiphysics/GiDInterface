@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Groups>
     <Group id="Pfem" name="PfemFluid">
-        <Example id="PfemFluidWaterDamBreak" app="PfemFluid" logo="WaterDamBreak.png" name="Water Dam Break 2D" dim="2D" cmd="::PfemFluid::examples::WaterDamBreak::Init">
-        <Description></Description>
-    </Example>
-        <Example id="PfemFluidDamBreakFSI" app="PfemFluid" logo="DamBreakFSI.png" name="Dam Break FSI 2D" dim="2D" cmd="::PfemFluid::examples::DamBreakFSI::Init">
-        <Description></Description>
-    </Example>
+        <Example id="PfemFluidWaterDamBreak" app="PfemFluid" logo="WaterDamBreak.png" name="Dam break over an obstacle 2D" dim="2D" cmd="::PfemFluid::examples::WaterDamBreak::Init">
+            <Description>
+                Column of water, 0.29 m high, that falls inside a box and hits a small rigid obstacle.
+
+                - Classical benchmark of free surface flow
+                - Shows how to define the fluid body and the rigid walls
+            </Description>
+        </Example>
+        <Example id="PfemFluidDamBreakFSI" app="PfemFluid" logo="DamBreakFSI.png" name="Dam break over a flexible wall 2D" dim="2D" cmd="::PfemFluid::examples::DamBreakFSI::Init">
+            <Description>
+                Column of water, 0.29 m high, that falls inside a box and bends a flexible wall.
+
+                - Interaction between a fluid and a deformable solid
+                - The wall is 0.08 m high
+            </Description>
+        </Example>
     </Group>
 </Groups>

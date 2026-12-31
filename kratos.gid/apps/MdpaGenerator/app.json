@@ -1,6 +1,9 @@
 {
     "id": "MdpaGenerator",
-    "name": "Mdpa Generator",
+    "name": "Mdpa generator",
+    "categories": ["tool"],
+    "keywords": "mesh export submodelpart modelpart",
+    "description": "Writes only the mesh of the model in the Kratos format (.mdpa), with a submodelpart for each group. For the users that prepare the rest of the case by hand or with their own Python scripts.\n\n- Elements and conditions written as entities or as geometries",
     "script_files": [
         "start.tcl",
         "xml/XmlController.tcl",
@@ -22,6 +25,5 @@
     "unique_names": {
         "parts": "GenericSubmodelPart"
     },
-    "main_launch_file": null,
-    "description": "MDPA generator \n-Useful tool to generate modelparts"
+    "main_launch_file": null
 }

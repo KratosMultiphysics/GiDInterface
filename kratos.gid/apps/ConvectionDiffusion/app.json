@@ -1,6 +1,9 @@
 {
     "id": "ConvectionDiffusion",
-    "name": "Convection Diffusion",
+    "name": "Heat transfer",
+    "categories": ["thermal"],
+    "keywords": "convection diffusion conduction temperature thermal",
+    "description": "Temperature in a body by conduction: heating and cooling, insulation, thermal bridges.\n\n- Stationary or transient analysis\n- Imposed temperature, heat flux and thermal face conditions (convection and radiation)\n- Volumetric heat sources",
     "prefix": "CNVDFF",
     "themed": false,
     "kratos_name": "ConvectionDiffusionApplication",

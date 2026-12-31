@@ -1,19 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="MPM" name="MPM examples">
     <Example id="StaticCantileverBeam" app="MPM" logo="StaticCantileverBeam.png" name="Static cantilever beam 2D" dim="2D" cmd="::MPM::examples::StaticCantileverBeam::Init">
-        <Description> Static cantilever beam using an linear elastic material and a slip condition
+        <Description>
+            Beam of 5 x 1 m fixed at one end, in a static analysis.
+
+            - Linear elastic steel
+            - Slip condition
+            - Shows how to define the body and the background grid
         </Description>
     </Example>
-     <Example id="CantileverBeam" app="MPM" logo="CantileverBeam.png" name="Cantilever beam 2D" dim="2D" cmd="::MPM::examples::CantileverBeam::Init">
-        <Description> Dynamic cantilever beam using an hyperelastic material
-            </Description>
-    </Example>
+     <Example id="CantileverBeam" app="MPM" logo="CantileverBeam.png" name="Dynamic cantilever beam 2D" dim="2D" cmd="::MPM::examples::CantileverBeam::Init">
+         <Description>
+             Beam of 10 x 1 m fixed at one end, that bends with large displacements in a dynamic analysis.
+
+             - Hyperelastic material, almost incompressible
+         </Description>
+     </Example>
     <Example id="FallingSandBall" app="MPM" logo="FallingSandBall.png" name="Falling sand ball 2D" dim="2D" cmd="::MPM::examples::FallingSandBall::Init">
-        <Description></Description>
+        <Description>
+            Ball of sand, 1 m of diameter, that falls from 3 m and breaks on the floor.
+
+            - Background grid of 4 x 4 m
+            - Six material points in each element
+        </Description>
     </Example>
     <Example id="GranularFlow" app="MPM" logo="GranularFlow.png" name="Granular flow 2D" dim="2D" cmd="::MPM::examples::GranularFlow::Init">
-        <Description> This is a 2D non-cohesive granular material simulation according to the experiment conducted by (Bui et al., 2008).
-            </Description>
+        <Description>
+            Column of dry granular material, 0.2 m wide and 0.1 m high, that collapses and spreads on the floor. It follows the experiment of Bui et al. (2008).
+
+            - Material without cohesion and friction angle of 19.8 degrees
+            - The final shape can be compared with the experiment
+        </Description>
     </Example>
 
 </Group>

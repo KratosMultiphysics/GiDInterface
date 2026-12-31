@@ -217,6 +217,52 @@ proc apps::isProductionAvailable {appId} {
     return [$app isProductionReady]
 }
 
+# Name to show to the user: the "name" of app.json
+proc apps::getDisplayName {appId} {
+    set app [getAppById $appId]
+    set name [$app getProperty name]
+    if {$name eq ""} {set name [$app getPublicName]}
+    return $name
+}
+
+# Families of applications, to divide the windows of applications and examples.
+# Each application says its ones in "categories" of app.json; the first one is the main one
+proc apps::getCategories { } {
+    return [list \
+        [list fluid [_ "Fluids"]] \
+        [list solid [_ "Structures and solids"]] \
+        [list thermal [_ "Heat transfer"]] \
+        [list particles [_ "Particles"]] \
+        [list civil [_ "Civil engineering"]] \
+        [list coupled [_ "Coupled problems"]] \
+        [list tool [_ "Tools"]]]
+}
+
+# Applications that the user can choose for a new model: the public ones. Instead of a launcher, its
+# applications (display_apps). The ones without dimensions (Examples) do not have model data.
+#    only_apps: if it is not empty, only these ones
+proc apps::getSelectableApplications { {only_apps ""} } {
+    set candidates $only_apps
+    if {[llength $candidates] == 0} {
+        foreach app [apps::getAppsList 1] {
+            set appid [$app getName]
+            if {![apps::isPublic $appid] || ![apps::isProductionAvailable $appid]} {continue}
+            if {[dict exists [$app getProperty requirements] display_apps]} {
+                lappend candidates {*}[dict get [$app getProperty requirements] display_apps]
+            } else {
+                lappend candidates $appid
+            }
+        }
+    }
+    set result [list ]
+    foreach appid $candidates {
+        if {$appid in $result || ![apps::appExists $appid] || ![apps::isProductionAvailable $appid]} {continue}
+        if {[[getAppById $appid] getProperty dimensions] eq ""} {continue}
+        lappend result $appid
+    }
+    return $result
+}
+
 proc apps::CheckElemState {elem inputid {arg ""} } {
     variable activeApp
 

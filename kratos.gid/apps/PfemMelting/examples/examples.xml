@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Groups>
     <Group id="PfemMelting" name="Melting Pfem">
-        <Example id="MeltingPfemCube" app="PfemMelting" logo="logo.png" name="Laser burn" dim="3D" cmd="::PfemMelting::examples::Cube::Init">
-            <Description></Description>
+        <Example id="MeltingPfemCube" app="PfemMelting" logo="logo.png" name="Laser burn 3D" dim="3D" cmd="::PfemMelting::examples::Cube::Init">
+            <Description>
+                Plate of polymer, 5 cm wide and 5 mm thick, that is melted by a laser.
+
+                - The path and the power of the laser are in a file that is copied to the model
+                - The viscosity changes with the temperature
+                - The bottom of the plate is fixed
+            </Description>
         </Example>
     </Group>
 </Groups>

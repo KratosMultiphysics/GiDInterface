@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="DEM" name="DEM examples">
-    <Example id="CDEMContinuumDrop2D" app="CDEM" logo="CirclesDrop2D.png" name="CirclesDrop 2D" dim="2D" cmd="::CDEM::examples::ContinuumDrop2D::Init">
-        <Description></Description>
+    <Example id="CDEMContinuumDrop2D" app="CDEM" logo="CirclesDrop2D.png" name="Falling bonded blocks 2D" dim="2D" cmd="::CDEM::examples::ContinuumDrop2D::Init">
+        <Description>
+            Several blocks fall inside a box. Some of them are bonded domains that behave as a solid until they break, and there is also loose sand.
+
+            - Compare it with the DEM example, where the particles are always loose
+            - Rigid box
+        </Description>
     </Example>
-    <Example id="CDEMContSpheresDrop3D2D" app="CDEM" logo="SpheresDrop3D.png" name="Spheres Drop 3D" dim="3D" cmd="::CDEM::examples::ContSpheresDrop3D::Init">
-        <Description></Description>
+    <Example id="CDEMContSpheresDrop3D2D" app="CDEM" logo="SpheresDrop3D.png" name="Falling bonded ball 3D" dim="3D" cmd="::CDEM::examples::ContSpheresDrop3D::Init">
+        <Description>
+            A ball of bonded spheres falls on a rigid floor, while an injector throws more spheres over it.
+
+            - Injector of spheres of 0.13 m of diameter
+            - Rigid floor
+        </Description>
     </Example>
 </Group>

@@ -1,6 +1,9 @@
 {
     "id": "FSI",
-    "name": "Fluid Strucure Interaction",
+    "name": "Fluid-structure interaction (FSI)",
+    "categories": ["coupled", "fluid", "solid"],
+    "keywords": "aeroelasticity ALE wind flexible coupling",
+    "description": "A fluid that deforms a structure, and a structure that changes the flow: wind on flexible buildings, valves, membranes.\n\n- Fluid dynamics and Structural mechanics together, each one with its own data\n- The fluid mesh follows the structure (ALE)\n- Several strategies to couple them",
     "prefix": "FSI",
     "themed": false,
     "kratos_name": "FSIApplication",

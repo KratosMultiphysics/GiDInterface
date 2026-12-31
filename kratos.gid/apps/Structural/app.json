@@ -1,6 +1,9 @@
 {
     "id": "Structural",
-    "name": "Structural",
+    "name": "Structural mechanics",
+    "categories": ["solid"],
+    "keywords": "FEM solid shell beam truss cable membrane modal eigen plasticity damage contact",
+    "description": "Stresses and displacements of solids and structures, in small and large displacements.\n\n- Solids, shells, membranes, beams, trusses and cables\n- Static, quasi-static, dynamic and modal analysis\n- Elastic, hyperelastic, plastic and damage materials\n- Contact between bodies",
     "prefix": "ST",
     "themed": false,
     "kratos_name": "StructuralMechanicsApplication",

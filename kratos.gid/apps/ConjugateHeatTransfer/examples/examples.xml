@@ -1,12 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="Thermic" name="Thermic examples">
-    <Example id="ConjugateHeatTransferHeatedSquare2D" app="ConjugateHeatTransfer" logo="HeatedSquare2D.png" name="Heated square 2D" dim="2D" cmd="::ConjugateHeatTransfer::examples::HeatedSquare::Init">
-        <Description></Description>
+    <Example id="ConjugateHeatTransferHeatedSquare2D" app="ConjugateHeatTransfer" logo="HeatedSquare2D.png" name="Fluid heated by a solid 2D" dim="2D" cmd="::ConjugateHeatTransfer::examples::HeatedSquare::Init">
+        <Description>
+            Square of water in contact with a square of gold. The heat crosses the solid by conduction and moves the water by natural convection.
+
+            - Shows how to define the thermal interface on each side
+            - 100 seconds in steps of 0.5 s
+        </Description>
     </Example>
     <Example id="ConjugateHeatTransferCylinderCooling2D" app="ConjugateHeatTransfer" logo="CylinderCooling2D.png" name="Cylinder cooling 2D" dim="2D" cmd="::ConjugateHeatTransfer::examples::CylinderCooling::Init">
-        <Description></Description>
+        <Description>
+            Solid cylinder that is cooled by the flow around it.
+
+            - Channel of 5 x 2 m, with a cylinder of 0.125 m of diameter
+            - The fluid enters at 1 m/s
+            - 15 seconds in steps of 0.1 s
+        </Description>
     </Example>
-    <Example id="ConjugateHeatTransferBFS2D" app="ConjugateHeatTransfer" logo="BFS2D.png" name="BFS 2D" dim="2D" cmd="::ConjugateHeatTransfer::examples::BFS::Init">
-        <Description></Description>
+    <Example id="ConjugateHeatTransferBFS2D" app="ConjugateHeatTransfer" logo="BFS2D.png" name="Backward facing step 2D" dim="2D" cmd="::ConjugateHeatTransfer::examples::BFS::Init">
+        <Description>
+            Flow after a backward facing step, over a hot solid. The recirculation behind the step changes the heat that the fluid takes from the solid.
+
+            - The fluid enters by the upper half of the left side, with a parabolic profile
+            - The solid is heated 1 degree over the temperature of the fluid
+            - 500 seconds in steps of 2.5 s
+        </Description>
     </Example>
 </Group>

@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="Dam" name="Dam examples">
-    <Example id="DAMThermoMechaDam2D" app="Dam" logo="ThermoMechaDam2D.png" name="Thermomechanics 2D" dim="2D" cmd="::Dam::examples::ThermoMechaDam2D::Init">
-        <Description></Description>
+    <Example id="DAMThermoMechaDam2D" app="Dam" logo="ThermoMechaDam2D.png" name="Thermo-mechanical dam 2D" dim="2D" cmd="::Dam::examples::ThermoMechaDam2D::Init">
+        <Description>
+            Section of a concrete dam 30 m high, with its foundation, under the water pressure and the temperature changes.
+
+            - Water level of 20 m
+            - Reservoir temperature with the Bofang formula
+            - Plane strain
+        </Description>
     </Example>
-    <Example id="DAMThermoMechaDam3D" app="Dam" logo="ThermoMechaDam3D.png" name="Thermomechanics 3D" dim="3D" cmd="::Dam::examples::ThermoMechaDam3D::Init">
-        <Description></Description>
+    <Example id="DAMThermoMechaDam3D" app="Dam" logo="ThermoMechaDam3D.png" name="Thermo-mechanical dam 3D" dim="3D" cmd="::Dam::examples::ThermoMechaDam3D::Init">
+        <Description>
+            Concrete dam 31 m high, with its foundation, under the water pressure and the temperature changes.
+
+            - Water level of 25 m
+            - Constant temperature of the water, and heat flux with the air
+        </Description>
     </Example>
 </Group>

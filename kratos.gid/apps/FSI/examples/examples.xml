@@ -1,45 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Groups>
-    <Group id="FSI" name="Fluid structure interaction examples">
-        <Example id="FSIMokChannelWithFlexibleWall2D" app="FSI" logo="MokChannelWithFlexibleWall2D.png" name="Mok channel with\nflexible wall 2D" dim="2D" cmd="::FSI::examples::MokChannelFlexibleWall::Init">
-        <Description></Description>
+<Group id="FSI" name="Fluid structure interaction examples">
+    <Example id="FSIMokChannelWithFlexibleWall2D" app="FSI" logo="MokChannelWithFlexibleWall2D.png" name="Mok channel with flexible wall 2D" dim="2D" cmd="::FSI::examples::MokChannelFlexibleWall::Init">
+        <Description>
+            Benchmark of Mok: converging channel with a flexible wall fixed at the bottom, that bends with the flow.
+
+            - Wall 0.25 m high and 5 mm thick
+            - The inlet grows during 10 seconds and then it is constant
+            - 25 seconds in steps of 0.1 s
+        </Description>
     </Example>
-        <Example id="FSIMokChannelWithFlexibleWall3D" app="FSI" logo="MokChannelWithFlexibleWall3D.png" name="Mok channel with\nflexible wall 3D" dim="3D" cmd="::FSI::examples::MokChannelFlexibleWall::Init">
-        <Description></Description>
+    <Example id="FSIMokChannelWithFlexibleWall3D" app="FSI" logo="MokChannelWithFlexibleWall3D.png" name="Mok channel with flexible wall 3D" dim="3D" cmd="::FSI::examples::MokChannelFlexibleWall::Init">
+        <Description>
+            The same channel with a flexible wall as in the 2D example, extruded 0.25 m.
+
+            - The inlet grows during 10 seconds and then it is constant
+            - 25 seconds in steps of 0.1 s
+        </Description>
     </Example>
-        <Example id="FSITurekBenchmark2D" app="FSI" logo="TurekBenchmark2D.png" name="Turek benchmark 2D" dim="2D" cmd="::FSI::examples::TurekBenchmark::Init">
-        <Description></Description>
+    <Example id="FSITurekBenchmark2D" app="FSI" logo="TurekBenchmark2D.png" name="Turek benchmark 2D" dim="2D" cmd="::FSI::examples::TurekBenchmark::Init">
+        <Description>
+            Benchmark of Turek and Hron: flow in a channel around a rigid cylinder with a flexible tail. The vortices make the tail oscillate.
+
+            - Channel of 2.5 x 0.41 m, and cylinder of 0.1 m of diameter
+            - 20 seconds in steps of 0.002 s: the calculation is long
+        </Description>
     </Example>
-        <Example id="FSIHighRiseBuilding2D" app="FSI" logo="HighRiseBuilding.png" name="High rise building 2D" dim="2D" cmd="::FSI::examples::HighRiseBuilding::Init">
-        <Description></Description>
+    <Example id="FSIHighRiseBuilding2D" app="FSI" logo="HighRiseBuilding.png" name="High rise building with wind 2D" dim="2D" cmd="::FSI::examples::HighRiseBuilding::Init">
+        <Description>
+            Wind of 25 m/s on a steel building 190 m high, that moves with it. It joins the examples of Fluid dynamics and Structural mechanics.
+
+            - The wind grows during 10 seconds and then it is constant
+            - 40 seconds in steps of 0.05 s
+        </Description>
     </Example>
-    </Group>
-    <Group id="Fluid">
-        <Example id="FluidMokChannelWithFlexibleWall2D" app="FSI" logo="MokChannelWithFlexibleWall2D.png" name="Mok channel with\nflexible wall 2D" dim="2D" cmd="::FSI::examples::MokChannelFlexibleWall::Init">
-        <Description></Description>
-    </Example>
-        <Example id="FluidMokChannelWithFlexibleWall3D" app="FSI" logo="MokChannelWithFlexibleWall3D.png" name="Mok channel with\nflexible wall 3D" dim="3D" cmd="::FSI::examples::MokChannelFlexibleWall::Init">
-        <Description></Description>
-    </Example>
-        <Example id="FluidTurekBenchmark2D" app="FSI" logo="TurekBenchmark2D.png" name="Turek benchmark 2D" dim="2D" cmd="::FSI::examples::TurekBenchmark::Init">
-        <Description></Description>
-    </Example>
-        <Example id="FSIHighRiseBuilding2D" app="FSI" logo="HighRiseBuilding.png" name="High rise building 2D" dim="2D" cmd="::FSI::examples::HighRiseBuilding::Init">
-        <Description></Description>
-    </Example>
-    </Group>
-    <Group id="Structural">
-        <Example id="StructuralMokChannelWithFlexibleWall2D" app="FSI" logo="MokChannelWithFlexibleWall2D.png" name="Mok channel with\nflexible wall 2D" dim="2D" cmd="::FSI::examples::MokChannelFlexibleWall::Init">
-        <Description></Description>
-    </Example>
-        <Example id="StructuralMokChannelWithFlexibleWall3D" app="FSI" logo="MokChannelWithFlexibleWall3D.png" name="Mok channel with\nflexible wall 3D" dim="3D" cmd="::FSI::examples::MokChannelFlexibleWall::Init">
-        <Description></Description>
-    </Example>
-        <Example id="StructuralTurekBenchmark2D" app="FSI" logo="TurekBenchmark2D.png" name="Turek benchmark 2D" dim="2D" cmd="::FSI::examples::TurekBenchmark::Init">
-        <Description></Description>
-    </Example>
-        <Example id="FSIHighRiseBuilding2D" app="FSI" logo="HighRiseBuilding.png" name="High rise building 2D" dim="2D" cmd="::FSI::examples::HighRiseBuilding::Init">
-        <Description></Description>
-    </Example>
-    </Group>
-</Groups>
+</Group>

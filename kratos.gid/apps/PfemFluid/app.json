@@ -1,6 +1,9 @@
 {
     "id": "PfemFluid",
-    "name": "Pfem Fluid",
+    "name": "Free surface fluid and solids (PFEM)",
+    "categories": ["fluid", "solid", "coupled"],
+    "keywords": "particle finite element remeshing dam break sloshing FSI wave landslide",
+    "description": "Fluids with large movements of the free surface, alone or with deformable solids: dam breaks, sloshing, waves against structures. The particle finite element method (PFEM) generates the mesh again while the fluid moves.\n\n- Fluid, deformable solid and rigid bodies\n- Newtonian, Bingham, Herschel-Bulkley, frictional viscoplastic and mu(I) fluids",
     "prefix": "PFEMFLUID_",
     "themed": true,
     "kratos_name": "PfemFluidDynamicsApplication",

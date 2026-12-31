@@ -33,7 +33,7 @@ A GiD *problemtype* (`kratos.gid/`) that lets users build Kratos Multiphysics mo
 ## Anatomy of an application (`apps/<App>/`)
 
 ```
-app.json                 id, prefix, kratos_name, python_packages, script_files, start_script,
+app.json                 id, name, categories, keywords, description, prefix, kratos_name, python_packages, script_files, start_script,
                          requirements (apps, minimum_gid_version), permissions, unique_names, write
 start.tcl                namespace ::<App>; Init stores the app object and calls xml::Init / write::Init
 xml/Main.spd             Tree for this app (plus Parts.spd, Materials.spd, … included from it)
@@ -41,7 +41,7 @@ xml/*.xml                Catalogues: Elements, Conditions, Materials, Constituti
 xml/XmlController.tcl    ::<App>::xml — loads catalogues via Model::get*, CustomTree tweaks
 write/write.tcl          ::<App>::write — mdpa writing (Init sets attributes from app.json)
 write/writeProjectParameters.tcl   ProjectParameters.json
-examples/examples.xml    Example list; each <Example cmd=…> points to a proc in examples/*.tcl
+examples/examples.xml    Example list; each <Example cmd=…> points to a proc in examples/*.tcl, with a <Description>
 images/                  Icons and example thumbnails
 ```
 
@@ -51,12 +51,14 @@ Conventions:
 - Tree node names are prefixed with the app `prefix` (e.g. `STParts`, `FLBC`); use `unique_names` from `app.json` instead of hard-coding them.
 - Any new `.tcl` file must be listed in `script_files` of `app.json`, otherwise it is not sourced.
 - Reuse `apps/Common/xml/*` and the generic writers in `scripts/Writing/` before adding app-specific code.
-- Launcher apps (`FluidLauncher`, `PfemLauncher`, `DEMLauncher`, `ThermicLauncher`) only route to other apps.
+- Launcher apps (`FluidLauncher`, `PfemLauncher`, `DEMLauncher`, `ThermicLauncher`) only route to other apps. The application window does not show them: it shows the apps of their `display_apps` directly.
+- The application window reads `name`, `categories`, `keywords` and `description` from `app.json`. The first category is the section where the app is shown, and the ids are in `apps::getCategories`. In the descriptions of apps and examples, an empty line separates paragraphs and `- ` starts a bullet.
+- Both windows (applications and examples) are built with the widget of `scripts/Controllers/Gallery.tcl`: search, categories, cards and description.
 
 ### Adding a new application
 1. Copy the structure of a similar app (e.g. `Fluid` or `Structural`) to `apps/<NewApp>/`.
 2. Choose a unique `prefix` and update `id`, `kratos_name`, `python_packages`, `unique_names`, `start_script`.
-3. Add an `appLink` to `kratos.spd` (`public="1"` to show it in the market, `production="1"` to ship it in releases).
+3. Add an `appLink` to `kratos.spd` (`public="1"` to show it in the application window, or add it to the `display_apps` of a launcher; `production="1"` to ship it in releases).
 4. Add tests in the tester repo (see below).
 
 ## Versioning — read before touching versions

@@ -1,6 +1,9 @@
 {
     "id": "PfemMelting",
-    "name": "Pfem Melting",
+    "name": "Laser melting (PFEM)",
+    "categories": ["thermal"],
+    "keywords": "particle finite element laser polymer burn viscosity temperature",
+    "description": "Material heated by a laser until it melts and flows.\n\n- Path and power of the laser read from a file\n- Viscosity that depends on the temperature\n- Laser tracker to see the path over the model",
     "prefix": "PFEMMELTING_",
     "themed": true,
     "kratos_name": "PfemMelting",
@@ -44,6 +47,5 @@
         "properties_location": "json"
     },
     "main_launch_file": "python/PfemMeltingAnalysisLauncher.py",
-    "examples": "",
-    "description": ""
+    "examples": ""
 }

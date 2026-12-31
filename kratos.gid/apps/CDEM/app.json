@@ -1,6 +1,9 @@
 {
     "id": "CDEM",
-    "name": "CDEM",
+    "name": "Cohesive DEM",
+    "categories": ["particles", "solid"],
+    "keywords": "continuum bonded fracture concrete rock KDEM discrete elements",
+    "description": "Discrete elements bonded together, to simulate a continuous material that can break: fracture of rock, concrete and other brittle materials.\n\n- Bonded domains, that behave as a solid until the bonds fail\n- KDEM contact laws with Mohr-Coulomb, Rankine or damage",
     "prefix": "DEM",
     "themed": false,
     "kratos_name": "DEMApplication",
