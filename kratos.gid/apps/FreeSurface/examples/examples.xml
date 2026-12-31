@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="Fluid" name="Fluid examples">
-    <Example id="FreeSurfaceBox2D" app="FreeSurface" logo="box2d.png" name="Free surface 2d" dim="2D" cmd="::FreeSurface::examples::Box2D::Init">
-        <Description></Description>
+    <Example id="FreeSurfaceBox2D" app="FreeSurface" logo="box2d.png" name="Filling a box 2D" dim="2D" cmd="::FreeSurface::examples::Box2D::Init">
+        <Description>
+            Liquid that enters a box and goes through a porous zone at the bottom.
+
+            - Constant inlet of 1 m/s, outlets and slip walls
+            - Porosity and Darcy coefficients in the porous zone
+            - 5 seconds in steps of 0.1 s
+        </Description>
     </Example>
-    <Example id="FreeSurfaceBox3D" app="FreeSurface" logo="box3d.png" name="Free surface 3d" dim="3D" cmd="::FreeSurface::examples::Box3D::Init">
-        <Description></Description>
+    <Example id="FreeSurfaceBox3D" app="FreeSurface" logo="box3d.png" name="Filling a box 3D" dim="3D" cmd="::FreeSurface::examples::Box3D::Init">
+        <Description>
+            The same box as in the 2D example, extruded: a liquid enters and goes through a porous zone at the bottom.
+
+            - Inlet, outlets and slip walls
+            - Porosity and Darcy coefficients in the porous zone
+            - 5 seconds in steps of 0.1 s
+        </Description>
     </Example>
 </Group>

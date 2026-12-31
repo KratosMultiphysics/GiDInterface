@@ -1,6 +1,9 @@
 {
     "id": "DEM",
-    "name": "DEM",
+    "name": "Discrete elements (DEM)",
+    "categories": ["particles"],
+    "keywords": "granular spheres circles powder rock contact",
+    "description": "Granular materials as a set of particles that collide: grains, powders, rocks, hoppers.\n\n- Spheres, clusters of spheres and, in 2D, circles\n- Injectors of particles, rigid walls and phantom walls\n- Hertz and linear contact laws, with or without cohesion",
     "prefix": "DEM",
     "themed": false,
     "kratos_name": "DEMApplication",

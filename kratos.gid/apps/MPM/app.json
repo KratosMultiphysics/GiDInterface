@@ -1,6 +1,9 @@
 {
     "id": "MPM",
-    "name": "MPM",
+    "name": "Material point method (MPM)",
+    "categories": ["solid", "particles"],
+    "keywords": "large deformation landslide granular soil particles",
+    "description": "Solids with very large deformations: landslides, granular flow, impacts. The material moves as points over a fixed background mesh, so the mesh is never distorted.\n\n- One part for the body and another one for the background grid\n- Elastic, hyperelastic, Mohr-Coulomb and Cam Clay materials\n- Static, quasi-static and dynamic analysis",
     "prefix": "MPM",
     "themed": false,
     "kratos_name": "MPMApplication",

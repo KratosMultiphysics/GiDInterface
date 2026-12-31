@@ -1,6 +1,9 @@
 {
     "id": "GeoMechanics",
-    "name": "GeoMechanics",
+    "name": "Geomechanics",
+    "categories": ["civil", "solid"],
+    "keywords": "soil excavation phreatic groundwater consolidation stages Deltares",
+    "description": "Soil and groundwater problems solved by construction stages: each stage starts from the state of the previous one.\n\n- Soil deformation coupled with the water pressure\n- Phreatic line, excavations, loads and self weight in each stage\n- Steady state groundwater flow",
     "prefix": "GEOM",
     "themed": false,
     "kratos_name": "GeoMechanicsApplication",
@@ -53,6 +56,5 @@
         "multistage_write_json_mode": "single_file",
         "multistage_write_mdpa_file_mode": "single_file"
     },
-    "main_launch_file": "MainKratos.py",
-    "description": ""
+    "main_launch_file": "MainKratos.py"
 }

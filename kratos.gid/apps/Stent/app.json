@@ -1,6 +1,9 @@
 {
     "id": "Stent",
-    "name": "Stent",
+    "name": "Stent generator",
+    "categories": ["tool", "solid"],
+    "keywords": "braided wire biomedical beam",
+    "description": "Creates the geometry of a braided stent and prepares its structural analysis.\n\n- Radius and number of wires, angle, length and radius of the stent\n- Single or double braid\n- The wires are beams, trusses or cables of Structural mechanics\n- To create the geometry, press Geometry generator, the last button of the Kratos toolbar",
     "prefix": "ST",
     "themed": false,
     "kratos_name": "StructuralMechanicsApplication",

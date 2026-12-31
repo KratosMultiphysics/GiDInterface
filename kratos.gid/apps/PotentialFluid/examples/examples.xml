@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="Fluid">
-    <Example id="PotentialNACA0012_2D" app="PotentialFluid" logo="NACA0012.png" name="NACA 0012 2D" dim="2D" cmd="::PotentialFluid::examples::NACA0012_2D::Init">
-        <Description></Description>
+    <Example id="PotentialNACA0012_2D" app="PotentialFluid" logo="NACA0012.png" name="NACA 0012 airfoil 2D" dim="2D" cmd="::PotentialFluid::examples::NACA0012_2D::Init">
+        <Description>
+            Air around a NACA 0012 airfoil at Mach 0.03, without angle of attack.
+
+            - Far field of 100 x 50
+            - Angle of attack and Mach number can be changed in the far field condition
+        </Description>
     </Example>
-    <Example id="PotentialNACA0012_3D" app="PotentialFluid" logo="NACA0012.png" name="NACA 0012 3D" dim="3D" cmd="::PotentialFluid::examples::NACA0012_3D::Init">
-        <Description></Description>
+    <Example id="PotentialNACA0012_3D" app="PotentialFluid" logo="NACA0012.png" name="NACA 0012 wing 3D" dim="3D" cmd="::PotentialFluid::examples::NACA0012_3D::Init">
+        <Description>
+            Wing with a constant NACA 0012 section, at Mach 0.03 and with an angle of attack of 5 degrees.
+
+            - Shows how to define the wake and the wing tips, needed in 3D
+            - The wing is rotated in the geometry, so the far field has no angle of attack
+        </Description>
     </Example>
 </Group>

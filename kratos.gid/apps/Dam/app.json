@@ -1,6 +1,9 @@
 {
     "id": "DAM",
-    "name": "DAM",
+    "name": "Dam",
+    "categories": ["civil", "solid", "thermal"],
+    "keywords": "concrete reservoir uplift Bofang Westergaard thermal seismic",
+    "description": "Analysis of concrete dams and their foundation.\n\n- Mechanical, thermo-mechanical, acoustic and modal analysis\n- Hydrostatic, hydrodynamic (Westergaard) and uplift pressures\n- Reservoir temperature (Bofang, constant or from monitoring), heat of hydration and solar radiation\n- Joints between blocks",
     "prefix": "Dam",
     "themed": false,
     "kratos_name": "DamApplication",

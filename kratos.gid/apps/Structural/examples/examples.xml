@@ -2,21 +2,50 @@
 
 <Group id="Structural" name="Structural examples">
     <Example id="HighRiseBuilding2D" app="Structural" logo="HighRiseBuilding2D.png" name="High rise building 2D" dim="2D" cmd="::Structural::examples::HighRiseBuilding::Init">
-        <Description></Description>
+        <Description>
+            Section of a building 190 m high and 30 m wide, fixed on the ground, with a horizontal load on one side.
+
+            - Steel in plane stress
+            - Large displacements
+        </Description>
     </Example>
     <Example id="TrussCantilever2D" app="Structural" logo="TrussCantilever2D.png" name="Truss cantilever 2D" dim="2D" cmd="::Structural::examples::TrussCantilever::Init">
-        <Description></Description>
+        <Description>
+            Cantilever truss 10 m long and 5 m high at its supports, with vertical loads of 10 kN on the nodes of the upper chord.
+
+            - Truss elements with a section of 100 cm2
+        </Description>
     </Example>
     <Example id="TrussCantilever3D" app="Structural" logo="TrussCantilever3D.png" name="Truss cantilever 3D" dim="3D" cmd="::Structural::examples::TrussCantilever::Init">
-        <Description></Description>
+        <Description>
+            The same truss as in the 2D example, solved in 3D. The displacements out of its plane are fixed.
+
+            - Truss elements with a section of 100 cm2
+            - Vertical loads of 10 kN on the nodes
+        </Description>
     </Example>
-    <Example id="IncompressibleCookMembrane2D" app="Structural" logo="IncompressibleCookMembrane2D.png" name="Incompressible cook\nmembrane 2D" dim="2D" cmd="::Structural::examples::IncompressibleCookMembrane::Init">
-        <Description></Description>
+    <Example id="IncompressibleCookMembrane2D" app="Structural" logo="IncompressibleCookMembrane2D.png" name="Incompressible Cook membrane 2D" dim="2D" cmd="::Structural::examples::IncompressibleCookMembrane::Init">
+        <Description>
+            Classical benchmark: tapered panel, fixed on the left side and with a vertical load on the right side. The material is almost incompressible, and standard elements would be too stiff.
+
+            - Mixed element of displacement and volumetric strain
+            - Poisson ratio of 0.4995
+        </Description>
     </Example>
-    <Example id="IncompressibleCookMembrane3D" app="Structural" logo="IncompressibleCookMembrane3D.png" name="Incompressible cook\nmembrane 3D" dim="3D" cmd="::Structural::examples::IncompressibleCookMembrane::Init">
-        <Description></Description>
+    <Example id="IncompressibleCookMembrane3D" app="Structural" logo="IncompressibleCookMembrane3D.png" name="Incompressible Cook membrane 3D" dim="3D" cmd="::Structural::examples::IncompressibleCookMembrane::Init">
+        <Description>
+            The same panel as in the 2D example, extruded and with the lateral displacement fixed. The material is almost incompressible.
+
+            - Mixed element of displacement and volumetric strain
+            - Poisson ratio of 0.4995
+        </Description>
     </Example>
-    <Example id="SolidContact2D" app="Structural" logo="Contact2D.png" name="Solid contact 2D" dim="2D" cmd="::Structural::examples::SolidContact::Init">
-        <Description></Description>
+    <Example id="SolidContact2D" app="Structural" logo="Contact2D.png" name="Contact between two solids 2D" dim="2D" cmd="::Structural::examples::SolidContact::Init">
+        <Description>
+            Two steel blocks of 1 x 0.25 m, separated 5 mm. The upper one moves down, touches the other one and compresses it.
+
+            - Shows how to define the contact, with its master and slave sides
+            - Displacement imposed with a function of time
+        </Description>
     </Example>
 </Group>

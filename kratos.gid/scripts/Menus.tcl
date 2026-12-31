@@ -141,6 +141,10 @@ proc Kratos::ChangeMenus { } {
     set pos -1
     if {$kratos_private(DevMode) eq "dev"} {set tomode "release mode";set fromode "developer mode"}
     GiDMenu::InsertOption "Kratos" [list "Kratos data" ] [incr pos] PRE [list gid_groups_conds::open_conditions menu] "" "" replace =
+    if {![spdAux::ModelHasApplication]} {
+        GiDMenu::InsertOption "Kratos" [list "Choose an application" ] [incr pos] PRE [list spdAux::OpenApplicationsWindow] "" "" replace =
+    }
+    GiDMenu::InsertOption "Kratos" [list "Examples" ] [incr pos] PRE [list ::Examples::StartWindow] "" "" replace =
     GiDMenu::InsertOption "Kratos" [list "Local axes window" ] [incr pos] PRE [list gid_groups_conds::local_axes_window] "" "" replace =
     GiDMenu::InsertOption "Kratos" [list "View spd file" ] [incr pos] PRE [list spdAux::ViewDoc] "" "" replace =
     GiDMenu::InsertOption "Kratos" [list "Open case in VS Code" ] [incr pos] PRE [list Kratos::OpenCaseIn VSCode] "" "" replace =

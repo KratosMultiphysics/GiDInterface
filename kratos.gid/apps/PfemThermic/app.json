@@ -1,6 +1,9 @@
 {
     "id": "PfemThermic",
-    "name": "Pfem Thermic",
+    "name": "Thermal free surface fluid (PFEM)",
+    "categories": ["thermal", "fluid", "coupled"],
+    "keywords": "particle finite element remeshing sloshing temperature convection",
+    "description": "The same free surface fluids and solids as the PFEM application, with heat transfer between them.\n\n- Fluid properties that depend on the temperature, from a file\n- Imposed and initial temperature in fluids and solids",
     "prefix": "PFEMTHERMIC_",
     "themed": true,
     "kratos_name": "PfemThermicDynamicsApplication",

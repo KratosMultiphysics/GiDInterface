@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="Thermic" name="Thermic examples">
-    <Example id="BuoyancyHeatedSquare2D" app="Buoyancy" logo="HeatedSquare2D.png" name="Buoyancy heated\nsquare 2D" dim="2D" cmd="::Buoyancy::examples::HeatedSquare::Init">
-        <Description></Description>
+    <Example id="BuoyancyHeatedSquare2D" app="Buoyancy" logo="HeatedSquare2D.png" name="Natural convection in a cavity 2D" dim="2D" cmd="::Buoyancy::examples::HeatedSquare::Init">
+        <Description>
+            Square cavity of 1 x 1 m full of air, with the left wall at 30 C and the right one at 20 C. The hot air goes up, the cold air goes down, and the air turns inside the cavity.
+
+            - The initial temperature changes linearly between the walls
+            - 200 seconds in steps of 0.5 s
+        </Description>
     </Example>
 </Group>

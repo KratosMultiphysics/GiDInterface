@@ -57,20 +57,20 @@ Step-by-step video: https://www.youtube.com/watch?v=zZq7ypDdudo
 1. Run GiD.
 2. *Data > Problem type > kratos*.
 3. *Kratos > Preferences > Developer mode* (recommended for developers).
-4. Pick an application in the application market window.
+4. Choose an application in the window that opens, and press *Start in 2D* or *Start in 3D*. You can search by name or by topic, or use the categories. If you close the window, open it again with *Kratos > Choose an application*.
 
 ### Examples
 - [Fluid dynamics](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD#3-set-a-fluid-dynamics-problem)
 - [Structural mechanics](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD#4-set-a-structural-mechanics-problem)
 - [Fluid-structure interaction](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD#5-set-a-fluid-structure-interaction-problem)
 
-Many applications also ship ready-to-run examples (*Examples* tool inside the interface).
+Many applications also ship ready-to-run examples: press *Examples* in the application window, or *Kratos > Examples*. If the model already has an application, its examples are shown first.
 
 ## Applications
 
-Public applications (shown in the application market): Structural, Fluid, FSI, Dam, Thermic, Pfem, DEM, MPM, Shallow water, GeoMechanics, and the tools Stenosis Wizard, Stent, Mdpa Generator and Examples.
+The application window shows all of them by topic: fluids, structures and solids, heat transfer, particles, civil engineering, coupled problems and tools. The stable release only includes the ones with `production="1"`.
 
-Others (CompressibleFluid, EmbeddedFluid, Buoyancy, ConjugateHeatTransfer, PfemFluid, CDEM, …) are reachable through the launchers or in developer mode. The full list lives in the `appLink` entries of [`kratos.gid/kratos.spd`](./kratos.gid/kratos.spd).
+The full list lives in the `appLink` entries of [`kratos.gid/kratos.spd`](./kratos.gid/kratos.spd).
 
 ## Repository layout
 

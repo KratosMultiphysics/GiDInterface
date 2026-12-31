@@ -5,8 +5,14 @@
             <Description></Description>
         </Example>
          -->
-        <Example id="GeoMechanicsSimple2D" app="GeoMechanics" logo="Simple.png" name="GeoMechanics\nSecond example 2D" dim="2D" cmd="::GeoMechanics::examples::Simple::Init">
-            <Description></Description>
+        <Example id="GeoMechanicsSimple2D" app="GeoMechanics" logo="Simple.png" name="Excavation by stages 2D" dim="2D" cmd="::GeoMechanics::examples::Simple::Init">
+            <Description>
+                Excavation of a ditch next to a load, in a clay soil of 30 x 15 m with the phreatic line 1 m under the surface. It is solved in four stages.
+
+                - Stage 1: self weight and water pressure
+                - Stages 2 and 3: load on the surface, that grows from one to the other
+                - Stage 4: excavation of the ditch, with the water pressure on its sides
+            </Description>
         </Example>
     </Group>
 </Groups>

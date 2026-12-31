@@ -1,6 +1,9 @@
 {
     "id": "PotentialFluid",
-    "name": "PotentialFluid",
+    "name": "Potential flow",
+    "categories": ["fluid"],
+    "keywords": "CFD aerodynamics airfoil wing lift inviscid wake",
+    "description": "Fast aerodynamic analysis of airfoils and wings. The flow is inviscid and irrotational, so there is no boundary layer.\n\n- Far field defined by the angle of attack and the Mach number\n- Wake and wing tips to compute the lift",
     "prefix": "PTFL",
     "themed": false,
     "kratos_name": "CompressiblePotentialFlowApplication",

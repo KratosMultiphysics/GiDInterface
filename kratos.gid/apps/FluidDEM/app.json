@@ -1,6 +1,9 @@
 {
     "id": "FluidDEM",
-    "name": "Swimming DEM",
+    "name": "Particles in a fluid (DEM-CFD)",
+    "categories": ["particles", "fluid", "coupled"],
+    "keywords": "swimming DEM sediment transport suspension discrete elements",
+    "description": "Particles that move inside a fluid: sediment transport, suspensions, pneumatic transport. Also known as swimming DEM.\n\n- Discrete elements coupled with fluid dynamics\n- Hydrodynamic forces on the particles",
     "prefix": "DEM",
     "themed": false,
     "kratos_name": "FluidDEMapplication",

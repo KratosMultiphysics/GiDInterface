@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="Thermic" name="Thermic examples">
     <Example id="ConvectionDiffusionHeatedSquare2D" app="ConvectionDiffusion" logo="HeatedSquare2D.png" name="Heated square 2D" dim="2D" cmd="::ConvectionDiffusion::examples::HeatedSquare::Init">
-        <Description></Description>
+        <Description>
+            Square of gold of 1 x 1 m, initially at 30 C, with a different condition on each side. It is the simplest case to learn the application.
+
+            - Left: imposed temperature of 30 C
+            - Top and bottom: heat flux of 2000 W/m2
+            - Right: convection and radiation to the air at 10 C
+            - One hour in steps of 25 s
+        </Description>
     </Example>
 </Group>

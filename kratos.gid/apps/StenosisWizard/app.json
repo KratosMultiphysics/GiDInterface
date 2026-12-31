@@ -1,6 +1,9 @@
 {
     "id": "StenosisWizard",
-    "name": "Stenosis",
+    "name": "Stenosis wizard",
+    "categories": ["tool", "fluid"],
+    "keywords": "artery blood biomedical vessel wizard",
+    "description": "Step by step assistant to simulate the blood flow in an artery with a stenosis.\n\n- Parametric geometry of the artery, straight or bent\n- Newtonian or non-Newtonian blood\n- Mesh, calculation and cuts to see the results",
     "prefix": "FL",
     "themed": false,
     "kratos_name": "FluidDynamicsApplication",

@@ -1,6 +1,9 @@
 {
     "id": "Fluid",
-    "name": "CFD",
+    "name": "Fluid dynamics",
+    "categories": ["fluid"],
+    "keywords": "CFD Navier-Stokes incompressible turbulence wind",
+    "description": "Incompressible flow of liquids and gases: flow around bodies, channels, wind on buildings.\n\n- Monolithic solvers (VMS, FIC, P2-P1) and fractional step\n- Inlet, outlet, slip, no-slip and wall law conditions\n- Newtonian and Herschel-Bulkley fluids\n- Drag on the selected contours",
     "prefix": "FL",
     "themed": false,
     "kratos_name": "FluidDynamicsApplication",
@@ -50,6 +53,5 @@
         "write_mdpa_mode": "geometries"
     },
     "main_launch_file": "../../exec/MainKratos.py",
-    "examples": "examples/examples.xml",
-    "description": ""
+    "examples": "examples/examples.xml"
 }

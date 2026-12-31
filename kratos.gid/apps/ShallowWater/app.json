@@ -1,6 +1,9 @@
 {
     "id": "ShallowWater",
     "name": "Shallow water",
+    "categories": ["fluid", "civil"],
+    "keywords": "flood river dam break waves hydraulics",
+    "description": "Free surface flow where the depth is much smaller than the length: rivers, floods, dam breaks, waves near the coast. The model is a 2D plan of the terrain and the depth is a result.\n\n- Topography of the terrain\n- Initial water level or free surface elevation\n- Imposed flow rate, velocity or free surface at the boundaries",
     "prefix": "SW",
     "themed": false,
     "kratos_name": "ShallowWaterApplication",
@@ -42,6 +45,5 @@
         "output_model_part_name": "main_model_part",
         "write_mdpa_mode": "geometries"
     },
-    "main_launch_file": "../../exec/MainKratos.py",
-    "description": "Tools for the simulation of free surface flows under the shallow water assumptions."
+    "main_launch_file": "../../exec/MainKratos.py"
 }

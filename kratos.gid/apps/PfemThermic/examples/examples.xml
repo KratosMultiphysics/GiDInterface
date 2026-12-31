@@ -1,23 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Groups>
     <Group id="PfemThermic" name="PfemThermic">
-        <Example id="PfemThermicSloshing"           app="PfemThermic" logo="exampleSloshing.png"           name="Thermic sloshing"            dim="2D" cmd="::PfemThermic::examples::ThermicSloshing::Init">
-        <Description></Description>
-    </Example>
-		<Example id="PfemThermicConvection"         app="PfemThermic" logo="exampleConvection.png"         name="Thermic convection"          dim="2D" cmd="::PfemThermic::examples::ThermicConvection::Init">
-        <Description></Description>
-    </Example>
-		<Example id="PfemThermicSloshingConvection" app="PfemThermic" logo="exampleSloshingConvection.png" name="Thermic sloshing/convection" dim="2D" cmd="::PfemThermic::examples::ThermicSloshingConvection::Init">
-        <Description></Description>
-    </Example>
-		<Example id="PfemThermicDamBreakFSI"        app="PfemThermic" logo="exampleDamBreakFSI.png"        name="Thermic dam break FSI"       dim="2D" cmd="::PfemThermic::examples::ThermicDamBreakFSI::Init">
-        <Description></Description>
-    </Example>
-		<Example id="PfemThermicCubeDrop"           app="PfemThermic" logo="exampleCubeDrop.png"           name="Thermic cube drop"           dim="2D" cmd="::PfemThermic::examples::ThermicCubeDrop::Init">
-        <Description></Description>
-    </Example>
-		<Example id="PfemThermicFluidDrop"          app="PfemThermic" logo="exampleFluidDrop.png"          name="Thermic fluid drop"          dim="2D" cmd="::PfemThermic::examples::ThermicFluidDrop::Init">
-        <Description></Description>
-    </Example>
+        <Example id="PfemThermicSloshing"           app="PfemThermic" logo="exampleSloshing.png"           name="Thermal sloshing 2D"            dim="2D" cmd="::PfemThermic::examples::ThermicSloshing::Init">
+            <Description>
+                Water with an inclined surface that oscillates inside a hot box and becomes warmer.
+
+                - Water at 20 C and walls at 65 C
+                - 10 seconds in steps of 0.005 s
+            </Description>
+        </Example>
+		<Example id="PfemThermicConvection"         app="PfemThermic" logo="exampleConvection.png"         name="Natural convection 2D"          dim="2D" cmd="::PfemThermic::examples::ThermicConvection::Init">
+		    <Description>
+		        Square of fluid of 1 x 1 m, with a difference of 1 degree between its walls. The fluid moves because its density changes with the temperature.
+
+		        - The density is read from a file, as a function of the temperature
+		        - 10 seconds in steps of 0.005 s
+		    </Description>
+		</Example>
+		<Example id="PfemThermicSloshingConvection" app="PfemThermic" logo="exampleSloshingConvection.png" name="Sloshing with convection 2D" dim="2D" cmd="::PfemThermic::examples::ThermicSloshingConvection::Init">
+		    <Description>
+		        Fluid with an inclined surface that oscillates inside a box, with walls at different temperatures. It joins the sloshing and the natural convection examples.
+
+		        - The density is read from a file, as a function of the temperature
+		        - 10 seconds in steps of 0.005 s
+		    </Description>
+		</Example>
+		<Example id="PfemThermicDamBreakFSI"        app="PfemThermic" logo="exampleDamBreakFSI.png"        name="Thermal dam break over a flexible wall 2D"       dim="2D" cmd="::PfemThermic::examples::ThermicDamBreakFSI::Init">
+		    <Description>
+		        Column of cold fluid that falls inside a box, bends a hot flexible wall and exchanges heat with it.
+
+		        - Fluid at 0 C, flexible wall at 100 C and box at 330 K
+		        - The flexible wall is 0.10 m high
+		        - 5 seconds in steps of 0.001 s
+		    </Description>
+		</Example>
+		<Example id="PfemThermicCubeDrop"           app="PfemThermic" logo="exampleCubeDrop.png"           name="Solid falling in a fluid 2D"           dim="2D" cmd="::PfemThermic::examples::ThermicCubeDrop::Init">
+		    <Description>
+		        Hot solid square, at 380 K, that falls in a fluid at 300 K. It is lighter than the fluid.
+
+		        - Interaction and heat transfer between the fluid and the solid
+		        - 5 seconds in steps of 0.001 s
+		    </Description>
+		</Example>
+		<Example id="PfemThermicFluidDrop"          app="PfemThermic" logo="exampleFluidDrop.png"          name="Fluid falling in a container 2D"          dim="2D" cmd="::PfemThermic::examples::ThermicFluidDrop::Init">
+		    <Description>
+		        Hot fluid that falls inside a colder deformable container and heats it.
+
+		        - Fluid at 310 K and container at 290 K
+		        - 5 seconds in steps of 0.001 s
+		    </Description>
+		</Example>
     </Group>
 </Groups>

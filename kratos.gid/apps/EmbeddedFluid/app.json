@@ -1,6 +1,9 @@
 {
     "id": "EmbeddedFluid",
-    "name": "EmbeddedFluid",
+    "name": "Embedded fluid",
+    "categories": ["fluid"],
+    "keywords": "CFD immersed STL level set distance",
+    "description": "Flow around a body that is not meshed with the fluid: the body cuts the mesh. Useful for complex geometries, or for the ones that come from an STL file.\n\n- Import of the body from an STL mesh\n- Bounding box of the fluid created around the body\n- Mesh adaptivity and drag on the body",
     "prefix": "EMBFL",
     "themed": false,
     "kratos_name": "FluidDynamicsApplication",

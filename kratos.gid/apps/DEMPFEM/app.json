@@ -1,6 +1,9 @@
 {
     "id": "DEMPFEM",
-    "name": "DEM PFEM",
+    "name": "Particles in a free surface fluid (DEM-PFEM)",
+    "categories": ["particles", "fluid", "coupled"],
+    "keywords": "discrete elements remeshing free surface",
+    "description": "Particles inside a fluid with a free surface and large movements, as the material dragged by a flood.\n\n- Discrete elements for the particles\n- PFEM for the fluid, whose mesh is generated again while it moves",
     "prefix": "DEMPFEM_",
     "themed": false,
     "kratos_name": "DEMPFEMapplication",

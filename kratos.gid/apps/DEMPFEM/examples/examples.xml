@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Groups>
-    <Group id="DEM">
-        <Example id="DEMPFEMInnerSphere3D" app="DEMPFEM" logo="InnerSphere.png" name="Inner Spheres" dim="3D" cmd="::DEMPFEM::examples::InnerSphere::Init">
-        <Description></Description>
+<Group id="DEM" name="DEM examples">
+    <Example id="DEMPFEMInnerSphere3D" app="DEMPFEM" logo="InnerSphere.png" name="Particles inside a sphere of fluid 3D" dim="3D" cmd="::DEMPFEM::examples::InnerSphere::Init">
+        <Description>
+            Small sphere of particles inside a bigger sphere of fluid. It is the simplest case to learn the application.
+
+            - Discrete elements in the inner sphere, with a radius of 0.2 m
+            - PFEM fluid in the outer sphere, with a radius of 1 m
+        </Description>
     </Example>
-    </Group>
-    <Group id="PFEM" name="PFEM examples">
-        <Example id="DEMPFEMInnerSphere3D" app="DEMPFEM" logo="InnerSphere.png" name="Inner Spheres" dim="3D" cmd="::DEMPFEM::examples::InnerSphere::Init">
-        <Description></Description>
-    </Example>
-    </Group>
-</Groups>
+</Group>

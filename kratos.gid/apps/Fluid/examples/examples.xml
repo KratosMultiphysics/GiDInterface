@@ -1,26 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Group id="Fluid" name="Fluid examples">
     <Example id="HighRiseBuilding2D" app="Fluid" logo="HighRiseBuilding2D.png" name="High rise building 2D" dim="2D" cmd="::Fluid::examples::HighRiseBuilding::Init">
-        <Description>This example applies an inlet condition to the air surrounding a 2D building.
-        The default mesh is made of 4.000 trianglular elements, and the calculation generates results for 800 timesteps.
-        - Size of model: 0.4 MB
-        - Size with results: 250 MB
-        - Avg. calulation time: 2 minutes
+        <Description>
+            Wind around the section of a building 190 m high and 30 m wide. The wind grows to 25 m/s in 10 seconds and then it is constant.
+
+            - 40 seconds in 800 time steps
+            - About 4000 triangles
+            - Size of the model: 0.4 MB, 250 MB with results
+            - Calculation time: about 2 minutes
         </Description>
     </Example>
     <Example id="CylinderInFlow2D" app="Fluid" logo="CylinderInFlow2D.png" name="Cylinder in flow 2D" dim="2D" cmd="::Fluid::examples::CylinderInFlow::Init">
-        <Description></Description>
+        <Description>
+            Channel of 5 x 1 m with a cylinder of 0.2 m of diameter. The flow enters with a parabolic profile and leaves vortices behind the cylinder (von Karman street).
+
+            - Inlet that grows during the first second, defined by a function
+            - No-slip walls and cylinder
+            - 45 seconds in steps of 0.1 s
+        </Description>
     </Example>
     <Example id="CylinderInFlow3D" app="Fluid" logo="CylinderInFlow3D.png" name="Cylinder in flow 3D" dim="3D" cmd="::Fluid::examples::CylinderInFlow::Init">
-        <Description></Description>
+        <Description>
+            The same channel with a cylinder as in the 2D example, extruded 1 m.
+
+            - Inlet that grows during the first second, defined by a function
+            - No-slip walls and cylinder
+            - 45 seconds in steps of 0.1 s
+        </Description>
     </Example>
 
-    <Example id="LidDrivenCavity2D" app="Fluid" logo="LidDrivenCavity2D.png" name="Lid-driven cavity" dim="2D" cmd="::Fluid::examples::LidDrivenCavity::Init">
-        <Description>This example uses a P2-P1 element to simulate the 2D lid-driven cavity flow.
-        - Requires quadratic mesh
-        - Size of model: 2.3 MB
-        - Size with results: 484 MB
-        - Avg. calculation time: 2 minutes
+    <Example id="LidDrivenCavity2D" app="Fluid" logo="LidDrivenCavity2D.png" name="Lid-driven cavity 2D" dim="2D" cmd="::Fluid::examples::LidDrivenCavity::Init">
+        <Description>
+            Classical benchmark: a square cavity of 1 x 1 m full of fluid, whose top side moves at 1 m/s and creates a vortex. The Reynolds number is 400.
+
+            - P2-P1 element: needs a quadratic mesh
+            - 30 seconds in steps of 0.25 s
+            - Size of the model: 2.3 MB, 484 MB with results
+            - Calculation time: about 2 minutes
         </Description>
     </Example>
     <!-- <Example id="CylinderInFlow3D" app="Fluid" logo="CylinderInFlow3D.png" name="Cylinder in flow 3D" dim="3D" cmd="::Fluid::examples::CylinderInFlow::Init">
