@@ -273,6 +273,10 @@ proc Kratos::LoadCommonScripts { } {
     foreach filename {Model Entity Parameter Topology Solver ConstitutiveLaw Condition Element Material SolutionStrategy Process} {
         uplevel #0 [list source [file join $kratos_private(Path) scripts Model $filename.tcl]]
     }
+    # Symbols of the conditions
+    foreach filename {Glyphs Symbols} {
+        uplevel #0 [list source [file join $kratos_private(Path) scripts Symbols $filename.tcl]]
+    }
     # Libs
     foreach filename {SimpleXMLViewer} {
         uplevel #0 [list source [file join $kratos_private(Path) libs $filename.tcl]]

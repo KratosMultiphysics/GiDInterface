@@ -13,6 +13,7 @@
         help=""
         units="m^2/s"
         unit_magnitude="L^2/T">
+        <symbol proc="Symbols::Velocity" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -31,6 +32,7 @@
         help=""
         units="m/s"
         unit_magnitude="L/T">
+        <symbol proc="Symbols::Velocity" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -48,6 +50,7 @@
         help=""
         units="m"
         unit_magnitude="L">
+        <symbol proc="Symbols::WaterLevel" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>

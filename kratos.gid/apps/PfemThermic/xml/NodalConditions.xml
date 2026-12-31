@@ -13,7 +13,7 @@
 						App            = "PfemFluid"
 						state          = "CheckNodalConditionStatePFEM"
 						Interval       = "Total">
-    <symbol proc='gid_groups_conds::draw_symbol_image conditions/displacement.png' orientation='global'/>
+    <symbol proc="Symbols::Displacement" orientation="global"/>
     <outputs>
         <parameter n="DISPLACEMENT_REACTION" pn="Force Reaction" v="No"/>
     </outputs>
@@ -30,6 +30,7 @@
 						App            = "PfemFluid"
 						state          = "CheckNodalConditionStatePFEM"
 						Interval       = "Total">
+      <symbol proc="Symbols::Acceleration" orientation="global"/>
     </NodalConditionItem>
 
 
@@ -43,7 +44,7 @@
 						App            = "PfemFluid"
 						state          = "CheckNodalConditionStatePFEM"
 						Interval       = "Total">
-        <symbol proc='gid_groups_conds::draw_symbol_text velocity' orientation='global'/>
+        <symbol proc="Symbols::Velocity" orientation="global"/>
         <outputs>
             <parameter n="VELOCITY_REACTION" pn="Velocity Reaction" v="No"/>
         </outputs>
@@ -61,6 +62,7 @@
 						App            = "PfemFluid"
 						state          = "CheckNodalConditionStatePFEM"
 						Interval       = "Total">
+        <symbol proc="Symbols::ScalarPressure" orientation="global"/>
         <outputs>
             <parameter n="PRESSURE_REACTION" pn="Pressure Reaction" v="No"/>
         </outputs>
@@ -77,6 +79,7 @@
 						App            = "Pfem"
 						kratos_module  = "DelaunayMeshingApplication"
 						ov             = "[CheckGeometry 2]">
+      <symbol proc="Symbols::Velocity" orientation="global"/>
     </NodalConditionItem>
 
 	<!--Thermal conditions (topology features work only if they are treated as Conditions)-->
@@ -99,6 +102,7 @@
                         SkinConditions           = "True"
 						ElementType              = "Point,Line"
                         help                     = "Imposes a fixed temperature">
+        <symbol proc="Symbols::Temperature" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -145,6 +149,7 @@
 						units                    = "W/m^3"
 						App                      = "ConvectionDiffusion"
                         help                     = "Applies an internal thermal load">
+        <symbol proc="Symbols::HeatSource" orientation="global"/>
         <TopologyFeatures>
         </TopologyFeatures>
         <DefaultValues>

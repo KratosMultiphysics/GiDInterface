@@ -14,6 +14,7 @@
                  help="Choose slip (normal momentum = 0) boundary conditions"
                  App="CompressibleFluid" 
                  Interval="False" >
+    <symbol proc="Symbols::Slip" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="WallCondition2D2N"/>
     </TopologyFeatures>
@@ -36,6 +37,7 @@
                  ElementType="Line"
                  ProcessName="ApplyNoSlipProcess"
                  help="Choose non-slip (momentum = 0) boundary conditions">
+    <symbol proc="Symbols::Wall" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="WallCondition2D2N"/>
     </TopologyFeatures>
@@ -111,6 +113,7 @@
                  VariableName="MOMENTUM" 
                  units="kg/(m^2*s)"
                  unit_magnitude="M/T/L^2">
+    <symbol proc="Symbols::Velocity" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="WallCondition2D2N"/>
       <item GeometryType="Point" nodes="1" KratosName="PointCondition3D1N"/>

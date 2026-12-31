@@ -6,6 +6,7 @@
 		 WorkingSpaceDimension="2D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Point load application by means of the AssignVectorByDirectionToConditionProcess in the core"
 		 units="N" unit_magnitude="F" VariableName="POINT_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="MPMGridPointLoadCondition2D1N"/>
     </TopologyFeatures>
@@ -21,6 +22,7 @@
 		 WorkingSpaceDimension="2Da" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Point load application by means of the AssignVectorByDirectionToConditionProcess in the core"
 		 units="N/m" unit_magnitude="F/L" VariableName="POINT_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="MPMGridAxisymPointLoadCondition2D1N"/>
     </TopologyFeatures>
@@ -36,6 +38,7 @@
 		 WorkingSpaceDimension="3D" LocalSpaceDimension="0" RequiresLocalAxes="False" LargeDeformation="False"
 		 ElementType="Point" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on points, load vector referred to global axes"
 		 units="N" unit_magnitude="F" VariableName="POINT_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Point" nodes="1" KratosName="MPMGridPointLoadCondition3D1N"/>
     </TopologyFeatures>
@@ -51,6 +54,7 @@
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Line" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on lines, load vector referred to global axes"
 	units="N/m" unit_magnitude="F/L" VariableName="LINE_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="MPMGridLineLoadCondition2D2N"/>
     </TopologyFeatures>
@@ -66,6 +70,7 @@
 	WorkingSpaceDimension="2Da" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Line" ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on lines, load vector referred to global axes"
 	units="N/m" unit_magnitude="F/L" VariableName="LINE_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="MPMGridAxisymLineLoadCondition2D2N"/>
     </TopologyFeatures>
@@ -81,6 +86,7 @@
 	WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Surface"  ProcessName="AssignVectorByDirectionToConditionProcess" help="Load on surfaces, load vector referred to global axes"
 	units="N/m^2" unit_magnitude="F/L^2" VariableName="SURFACE_LOAD">
+    <symbol proc="Symbols::Load" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle" nodes="3" KratosName="MPMGridSurfaceLoadCondition3D3N"/>
       <item  GeometryType="Quadrilateral" nodes="4" KratosName="MPMGridSurfaceLoadCondition3D4N"/>
@@ -96,6 +102,7 @@
 	ImplementedInApplication="StructuralMechanicsApplication" MinimumKratosVersion="9000"
 	WorkingSpaceDimension="2D" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Line" ProcessName="ApplyMPMSlipBoundaryProcess" help="">
+    <symbol proc="Symbols::Slip" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
     </TopologyFeatures>
@@ -109,6 +116,7 @@
 	ImplementedInApplication="StructuralMechanicsApplication" MinimumKratosVersion="9000"
 	WorkingSpaceDimension="2Da" LocalSpaceDimension="1" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Line" ProcessName="ApplyMPMSlipBoundaryProcess" help="">
+    <symbol proc="Symbols::Slip" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
     </TopologyFeatures>
@@ -122,6 +130,7 @@
 	ImplementedInApplication="StructuralMechanicsApplication" MinimumKratosVersion="9000"
 	WorkingSpaceDimension="3D" LocalSpaceDimension="2" RequiresLocalAxes="False" LargeDeformation="False"
 	ElementType="Surface"  ProcessName="ApplyMPMSlipBoundaryProcess" help="">
+    <symbol proc="Symbols::Slip" orientation="global"/>
     <TopologyFeatures>
       <item  GeometryType="Triangle"      nodes="3" KratosName="SurfaceCondition3D3N"/>
       <item  GeometryType="Quadrilateral"      nodes="4" KratosName="SurfaceCondition3D4N"/>

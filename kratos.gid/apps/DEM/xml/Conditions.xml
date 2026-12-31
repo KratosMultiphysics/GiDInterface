@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ConditionList>
   <ConditionItem n="DEM-FEM-Wall" pn="Rigid Walls" Interval="False" ImplementedInApplication="DEMApplication" MinimumKratosVersion="9000"  WorkingSpaceDimension="3D" LocalSpaceDimension="2" ElementType="Line,Surface" ProcessName="DEM-FEM-Wall-Process" help="Assign kinematic conditions for each group containing finite elements" VariableName="WALL">
+    <symbol proc="Symbols::Wall" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="RigidFace3D2N"/>
       <item GeometryType="Triangle" nodes="3" KratosName="RigidFace3D3N"/>
@@ -10,6 +11,7 @@
   </ConditionItem>
 
   <ConditionItem n="Phantom-Wall" pn="Phantom Walls" Interval="False" ImplementedInApplication="DEMApplication" MinimumKratosVersion="9000"  WorkingSpaceDimension="3D" LocalSpaceDimension="2" ElementType="Line,Surface" ProcessName="Phantom-Wall-Process" help="Assign kinematic conditions for each group containing finite elements" VariableName="WALL">
+    <symbol proc="Symbols::Wall" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="RigidFace3D2N"/>
       <item GeometryType="Triangle" nodes="3" KratosName="AnalyticRigidFace3D3N"/>
@@ -19,6 +21,7 @@
   </ConditionItem>
 
   <ConditionItem n="DEM-FEM-Wall2D" pn="Rigid Walls" Interval="False" ImplementedInApplication="DEMApplication" MinimumKratosVersion="9000"  WorkingSpaceDimension="2D" LocalSpaceDimension="1" ElementType="Line" ProcessName="DEM-FEM-Wall-Process" help="Assign kinematic conditions for each group containing finite elements" VariableName="WALL">
+    <symbol proc="Symbols::Wall" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="RigidEdge2D2N"/>
     </TopologyFeatures>
@@ -27,6 +30,7 @@
   </ConditionItem>
 
   <ConditionItem n="Inlet" pn="Particle injectors" Interval="False" ImplementedInApplication="DEMApplication" MinimumKratosVersion="9000"  WorkingSpaceDimension="3D" LocalSpaceDimension="2" ElementType="Point,Line,Surface,Volume" ProcessName="DEM-Inlet-Process" help="Assign particle injection conditions" VariableName="INLET">
+    <symbol proc="Symbols::ParticleInlet" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Triangle" nodes="3" KratosName="WallCondition3D3N"/>
       <item GeometryType="Triangle" nodes="6" KratosName="WallCondition3D6N"/>
@@ -36,6 +40,7 @@
   </ConditionItem>
 
   <ConditionItem n="Inlet2D" pn="Particle injectors" Interval="False" ImplementedInApplication="DEMApplication" MinimumKratosVersion="9000"  WorkingSpaceDimension="2D" LocalSpaceDimension="1" ElementType="Point,Line,Surface" ProcessName="DEM-Inlet-Process" help="Assign particle injection conditions" VariableName="INLET">
+    <symbol proc="Symbols::ParticleInlet" orientation="global"/>
     <TopologyFeatures>
       <item GeometryType="Line" nodes="2" KratosName="WallCondition2D2N"/>
     </TopologyFeatures>

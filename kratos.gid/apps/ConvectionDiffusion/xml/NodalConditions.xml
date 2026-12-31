@@ -3,6 +3,7 @@
 
     <NodalConditionItem n="TEMPERATURE" pn="Temperature" ProcessName="AssignScalarVariableProcess" VariableName="TEMPERATURE" can_be_initial="true" Interval="Initial"
 	                    unit_magnitude="Temp" units="K" App="ConvectionDiffusion" ImplementedInApplication="ConvectionDiffusionApplication" >
+        <symbol proc="Symbols::Temperature" orientation="global"/>
         <DefaultValues>
             <value n="constrained" v="0" state="hidden" />
         </DefaultValues>

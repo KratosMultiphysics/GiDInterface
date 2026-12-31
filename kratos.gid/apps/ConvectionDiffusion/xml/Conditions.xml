@@ -4,6 +4,7 @@
                    MinimumKratosVersion="9000"  WorkingSpaceDimension="2D" LocalSpaceDimension="1"
                    SkinConditions="True" VariableName="FACE_HEAT_FLUX" App="ConvectionDiffusion" ElementType="Line" ProcessName="AssignScalarVariableProcess"
                    help="Applies an external thermal load" function="1" units="W/m^2" unit_magnitude="Power/L^2">
+        <symbol proc="Symbols::HeatFlux" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -19,6 +20,7 @@
                    MinimumKratosVersion="9000"  WorkingSpaceDimension="3D" LocalSpaceDimension="2"
                    SkinConditions="True" VariableName="FACE_HEAT_FLUX" App="ConvectionDiffusion" ElementType="Surface" ProcessName="AssignScalarVariableProcess"
                    help="Applies an external thermal load" function="1" units="W/m^2" unit_magnitude="Power/L^2">
+        <symbol proc="Symbols::HeatFlux" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Triangle" nodes="3" KratosName="SurfaceCondition3D3N"/>
             <item GeometryType="Quadrilateral" nodes="4" KratosName="SurfaceCondition3D4N"/>
@@ -35,6 +37,7 @@
                    MinimumKratosVersion="9000"  WorkingSpaceDimension="2D" LocalSpaceDimension="1"
                    SkinConditions="True" VariableName="TEMPERATURE" App="ConvectionDiffusion" ElementType="Point,Line" ProcessName="AssignScalarVariableProcess"
                    help="Imposes a fixed temperature" units="K" unit_magnitude="Temp">
+        <symbol proc="Symbols::Temperature" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -50,6 +53,7 @@
                    MinimumKratosVersion="9000"  WorkingSpaceDimension="3D" LocalSpaceDimension="2"
                    SkinConditions="True" VariableName="TEMPERATURE" App="ConvectionDiffusion" ElementType="Point,Line,Surface" ProcessName="AssignScalarVariableProcess"
                    help="Imposes a fixed temperature" units="K" unit_magnitude="Temp">
+        <symbol proc="Symbols::Temperature" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition3D2N"/>
             <item GeometryType="Triangle" nodes="3" KratosName="SurfaceCondition3D3N"/>
@@ -67,6 +71,7 @@
                    MinimumKratosVersion="9000"  WorkingSpaceDimension="2D" LocalSpaceDimension="1"
                    SkinConditions="True" App="ConvectionDiffusion" ElementType="Line" ProcessName="ApplyThermalFaceProcess"
                    help="Assigns the thermal behaviour of the boundary. If it is not set, adiabatic behaviour is assumed">
+        <symbol proc="Symbols::ThermalFace" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Line" nodes="2" KratosName="LineCondition2D2N"/>
         </TopologyFeatures>
@@ -81,6 +86,7 @@
                    MinimumKratosVersion="9000"  WorkingSpaceDimension="3D" LocalSpaceDimension="2"
                    SkinConditions="True" App="ConvectionDiffusion" ElementType="Surface" ProcessName="ApplyThermalFaceProcess"
                    help="Assigns the thermal behaviour of the boundary. If it is not set, adiabatic behaviour is assumed">
+        <symbol proc="Symbols::ThermalFace" orientation="global"/>
         <TopologyFeatures>
             <item GeometryType="Triangle" nodes="3" KratosName="SurfaceCondition3D3N"/>
             <item GeometryType="Quadrilateral" nodes="4" KratosName="SurfaceCondition3D4N"/>
