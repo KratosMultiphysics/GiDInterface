@@ -178,10 +178,11 @@ proc ::ConjugateHeatTransfer::examples::HeatedSquare::TreeAssignation2D {args} {
     $no_slip_cond setAttribute ov $cond_type
     set no_slip_cond [customlib::AddConditionGroupOnXPath $fluid_noslip Fluid_Bottom_Wall]
     $no_slip_cond setAttribute ov $cond_type
-    set outletNode [customlib::AddConditionGroupOnXPath "$fluid_conditions/condition\[@n='Outlet$nd'\]" Fluid_Bottom_Left_Corner]
-    $outletNode setAttribute ov Point
-    set props [list value 9800.0]
-    spdAux::SetValuesOnBaseNode $outletNode $props
+    # Outlet only applies to lines, a single point needs a pressure constraint
+    set cornerNode [customlib::AddConditionGroupOnXPath "$fluid_conditions/condition\[@n='PressureConstraints$nd'\]" Fluid_Bottom_Left_Corner]
+    $cornerNode setAttribute ov Point
+    set props [list value 9800.0 Interval Total]
+    spdAux::SetValuesOnBaseNode $cornerNode $props
 
     # Fluid thermic initial condition
     set thermic_fluid_BC_xpath [spdAux::getRoute "Buoyancy_CNVDFFNodalConditions"]
